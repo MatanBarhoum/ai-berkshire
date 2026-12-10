@@ -1,8 +1,19 @@
 {
-  "count": 2526,
-  "published": 2315,
+  "count": 2527,
+  "published": 2316,
   "drafts": 211,
   "reports": [
+    {
+      "title": "Adobe (ADBE) Quality Screen — 7 Elimination Metrics",
+      "path": "reports/Adobe/Adobe-quality-screen-20261210.md",
+      "bucket": "公司",
+      "group": "Adobe",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-10",
+      "date_source": "文件名",
+      "ticker": ""
+    },
     {
       "title": "腾讯十年后：注意力只多两成，算力开支决定自由现金流",
       "path": "reports/腾讯/腾讯十年后-注意力算力与入口-20261204.md",
