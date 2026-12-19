@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2359 份报告** · **119 家公司** · **29 个专题** · 最近更新 2026-12-19
+**2360 份报告** · **119 家公司** · **29 个专题** · 最近更新 2026-12-19
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -15,6 +15,9 @@
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
 | 2026-12-19 | [住宅建造（Homebuilding）行业漏斗筛选：全球 80 家到 3 家](住宅建造-funnel-20261219.md) | 综合与横评 | 筛选 |
+| 2026-12-19 | [UnitedHealth Stopped the Bleeding—So Why Aren't the Value Masters Buying at $338?](UNH/UNH-earnings-2026Q3.md) | UNH | 财报 |
+| 2026-12-19 | [UnitedHealth Group (NYSE: UNH) — Q3 2026 Earnings Deep-Dive Research Draft](UNH/UNH-earnings-2026Q3-research-draft.md) | UNH | 财报 |
+| 2026-12-19 | [Reader Review Report: UnitedHealth Group (UNH) Q3 2026 Article](UNH/UNH-earnings-2026Q3-reader-review.md) | UNH | 财报 |
 | 2026-12-19 | [NVR 去劣筛选：7条指标全部通过](NVR/NVR-quality-screen-20261219.md) | NVR | 筛选 |
 | 2026-12-19 | [Crocs, Inc. (NASDAQ: CROX) — 10-Year Capital Allocation Scorecard & Owner Earnings Audit](Crocs/Crocs-capital-allocation-20261219.md) | Crocs | 研究 |
 | 2026-12-19 | [大空头：京东市销率不足0.20倍，百度总现金比市值高约25%](恒生科技/恒生科技-公众号-纯文字版-20261219.md) | 恒生科技 | 公众号 |
@@ -29,8 +32,6 @@
 | 2026-12-18 | [Adobe Inc. (NASDAQ: ADBE) — 10-Year Capital Allocation Scorecard & Owner Earnings Audit](Adobe/Adobe-capital-allocation-20261218.md) | Adobe | 研究 |
 | 2026-12-17 | [Alphabet Inc. (Google) — Investment Research Report](Google/Google-research-20261217.md) | Google | 研究 |
 | 2026-12-17 | [Crocs, Inc. (NASDAQ: CROX) — Comprehensive Investment Research Report](Crocs/Crocs-research-20261217.md) | Crocs | 研究 |
-| 2026-12-16 | [UnitedHealth Group Incorporated (NYSE: UNH) — Comprehensive Investment Research Report](UNH/UNH-research-20261216.md) | UNH | 研究 |
-| 2026-12-16 | [UnitedHealth Group Incorporated (NYSE: UNH) — Multi-Agent Investment Research Final Report](UNH/UNH-investment-team-20261216.md) | UNH | 研究 |
 | 2026-12-16 | [伯里再谈港股｜为什么同时持有京东和美团，却对快手格外谨慎？](恒生科技/迈克尔伯里港股第三篇-摘译与解读-20261216.md) | 恒生科技 | 研究 |
 | 2026-12-15 | [Adobe Inc. (NASDAQ: ADBE) — Comprehensive Investment Research Report](Adobe/Adobe-research-20261215.md) | Adobe | 研究 |
 | 2026-12-12 | [阿里巴巴的云业务越卖越多，每股能留下多少钱？](阿里巴巴/阿里巴巴-investment-team-20261212.md) | 阿里巴巴 | 研究 |
@@ -53,7 +54,6 @@
 | 2026-12-03 | [MiniMax（稀宇科技，00100.HK）费雪寻找普通股15条原则深度分析](MINIMAX/MiniMax-费雪15条原则深度分析-20261203.md) | MiniMax | 研究 |
 | 2026-12-03 | [泡泡玛特（09992.HK）费雪寻找普通股15条原则深度研究](泡泡玛特/泡泡玛特-费雪15条原则深度分析-20261203.md) | 泡泡玛特 | 研究 |
 | 2026-12-03 | [快手科技（01024.HK）费雪寻找普通股15条原则深度研究](快手/快手-费雪15条原则深度分析-20261203.md) | 快手 | 研究 |
-| 2026-12-03 | [苹果（AAPL）费雪寻找普通股15条原则深度研究](苹果/苹果-费雪15条原则深度分析-20261203.md) | 苹果 | 研究 |
 
 ---
 
@@ -877,12 +877,13 @@
 </details>
 
 <details>
-<summary><b>Adobe</b> · 14 份 · 最近 2026-12-18</summary>
+<summary><b>Adobe</b> · 15 份 · 最近 2026-12-18</summary>
 
 - `2026-12-18` [Adobe Inc. (NASDAQ: ADBE) — Incentive, Mental-Models & Lollapalooza Audit](Adobe/Adobe-incentives-20261218.md) — 研究
 - `2026-12-18` [Adobe Inc. (NASDAQ: ADBE) — 10-Year Capital Allocation Scorecard & Owner Earnings Audit](Adobe/Adobe-capital-allocation-20261218.md) — 研究
 - `2026-12-15` [Warren Buffett Pre-Buy Value Investing Checklist: Adobe Inc. (NASDAQ: ADBE)](Adobe/Adobe-checklist-20261215.md) — 研究
 - `2026-12-15` [Adobe Inc. (NASDAQ: ADBE) — Comprehensive Investment Research Report](Adobe/Adobe-research-20261215.md) — 研究
+- `2026-12-10` [Adobe (ADBE) Quality Screen — 7 Elimination Metrics](Adobe/Adobe-quality-screen-20261210.md) — 筛选
 - `2026-06-20` [Adobe 风险与管理层评估](Adobe/04-风险管理层评估-李录视角.md) — 组织管理
 - `2026-06-20` [Adobe 财务与估值分析](Adobe/02-财务估值分析-巴菲特视角.md) — 估值仓位
 - `2026-06-20` [Adobe 行业竞争分析](Adobe/03-行业竞争分析-芒格视角.md) — 研究
@@ -901,21 +902,21 @@
 </details>
 
 <details>
-<summary><b>UNH</b> · 13 份 · 最近 2026-12-16</summary>
+<summary><b>UNH</b> · 13 份 · 最近 2026-12-19</summary>
 
+- `2026-12-19` [UnitedHealth Stopped the Bleeding—So Why Aren't the Value Masters Buying at $338?](UNH/UNH-earnings-2026Q3.md) — 财报
+- `2026-12-19` [UnitedHealth Group Incorporated (NYSE: UNH) — Investment Risks, Regulatory Overhangs & Management Quality Assessment (Li Lu Perspective)](UNH/04-risk-management-li-lu.md) — 组织管理
+- `2026-12-19` [UnitedHealth Group Incorporated (NYSE: UNH) — Financial Statements, Earnings Quality & Valuation Analysis (Warren Buffett Perspective)](UNH/02-financials-valuation-buffett.md) — 估值仓位
+- `2026-12-19` [UnitedHealth Group (NYSE: UNH) — Q3 2026 Risk Signal Hunt & Management Credibility Audit (Li Lu Perspective)](UNH/UNH-earnings-2026Q3-li-lu.md) — 财报
+- `2026-12-19` [UnitedHealth Group (NYSE: UNH) — Q3 2026 Financial Quality Audit (Warren Buffett Perspective)](UNH/UNH-earnings-2026Q3-buffett.md) — 财报
+- `2026-12-19` [UnitedHealth Group (NYSE: UNH) — Q3 2026 Earnings Deep-Dive Research Draft](UNH/UNH-earnings-2026Q3-research-draft.md) — 财报
+- `2026-12-19` [UnitedHealth Group (NYSE: UNH) — Q3 2026 Competitive Landscape & Inversion Analysis (Charlie Munger Perspective)](UNH/UNH-earnings-2026Q3-munger.md) — 财报
+- `2026-12-19` [UnitedHealth Group (NYSE: UNH) — Q3 2026 Business Essence Analysis (Duan Yongping Perspective)](UNH/UNH-earnings-2026Q3-duan-yongping.md) — 财报
+- `2026-12-19` [UnitedHealth Group (NYSE: UNH) — Industry Landscape & Competitive Dynamics](UNH/03-industry-competition-munger.md) — 研究
+- `2026-12-19` [UnitedHealth Group (NYSE: UNH) — Business Model, Moat & Customer Value Analysis](UNH/01-business-model-duan-yongping.md) — 研究
+- `2026-12-19` [Reader Review Report: UnitedHealth Group (UNH) Q3 2026 Article](UNH/UNH-earnings-2026Q3-reader-review.md) — 财报
 - `2026-12-16` [UnitedHealth Group Incorporated (NYSE: UNH) — Multi-Agent Investment Research Final Report](UNH/UNH-investment-team-20261216.md) — 研究
 - `2026-12-16` [UnitedHealth Group Incorporated (NYSE: UNH) — Comprehensive Investment Research Report](UNH/UNH-research-20261216.md) — 研究
-- `  —  ` [UnitedHealth Stopped the Bleeding—So Why Aren't the Value Masters Buying at $338?](UNH/UNH-earnings-2026Q3.md) — 财报
-- `  —  ` [UnitedHealth Group Incorporated (NYSE: UNH) — Investment Risks, Regulatory Overhangs & Management Quality Assessment (Li Lu Perspective)](UNH/04-risk-management-li-lu.md) — 组织管理
-- `  —  ` [UnitedHealth Group Incorporated (NYSE: UNH) — Financial Statements, Earnings Quality & Valuation Analysis (Warren Buffett Perspective)](UNH/02-financials-valuation-buffett.md) — 估值仓位
-- `  —  ` [UnitedHealth Group (NYSE: UNH) — Q3 2026 Risk Signal Hunt & Management Credibility Audit (Li Lu Perspective)](UNH/UNH-earnings-2026Q3-li-lu.md) — 财报
-- `  —  ` [UnitedHealth Group (NYSE: UNH) — Q3 2026 Financial Quality Audit (Warren Buffett Perspective)](UNH/UNH-earnings-2026Q3-buffett.md) — 财报
-- `  —  ` [UnitedHealth Group (NYSE: UNH) — Q3 2026 Earnings Deep-Dive Research Draft](UNH/UNH-earnings-2026Q3-research-draft.md) — 财报
-- `  —  ` [UnitedHealth Group (NYSE: UNH) — Q3 2026 Competitive Landscape & Inversion Analysis (Charlie Munger Perspective)](UNH/UNH-earnings-2026Q3-munger.md) — 财报
-- `  —  ` [UnitedHealth Group (NYSE: UNH) — Q3 2026 Business Essence Analysis (Duan Yongping Perspective)](UNH/UNH-earnings-2026Q3-duan-yongping.md) — 财报
-- `  —  ` [UnitedHealth Group (NYSE: UNH) — Industry Landscape & Competitive Dynamics](UNH/03-industry-competition-munger.md) — 研究
-- `  —  ` [UnitedHealth Group (NYSE: UNH) — Business Model, Moat & Customer Value Analysis](UNH/01-business-model-duan-yongping.md) — 研究
-- `  —  ` [Reader Review Report: UnitedHealth Group (UNH) Q3 2026 Article](UNH/UNH-earnings-2026Q3-reader-review.md) — 财报
 
 </details>
 

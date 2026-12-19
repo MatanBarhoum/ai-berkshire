@@ -1,6 +1,6 @@
 {
-  "count": 2570,
-  "published": 2359,
+  "count": 2571,
+  "published": 2360,
   "drafts": 211,
   "reports": [
     {
@@ -12,6 +12,127 @@
       "type": "筛选",
       "date": "2026-12-19",
       "date_source": "front-matter",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Stopped the Bleeding—So Why Aren't the Value Masters Buying at $338?",
+      "path": "reports/UNH/UNH-earnings-2026Q3.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "2026-12-19",
+      "date_source": "git",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Earnings Deep-Dive Research Draft",
+      "path": "reports/UNH/UNH-earnings-2026Q3-research-draft.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "2026-12-19",
+      "date_source": "git",
+      "ticker": ""
+    },
+    {
+      "title": "Reader Review Report: UnitedHealth Group (UNH) Q3 2026 Article",
+      "path": "reports/UNH/UNH-earnings-2026Q3-reader-review.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "2026-12-19",
+      "date_source": "git",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Competitive Landscape & Inversion Analysis (Charlie Munger Perspective)",
+      "path": "reports/UNH/UNH-earnings-2026Q3-munger.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "2026-12-19",
+      "date_source": "git",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Risk Signal Hunt & Management Credibility Audit (Li Lu Perspective)",
+      "path": "reports/UNH/UNH-earnings-2026Q3-li-lu.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "2026-12-19",
+      "date_source": "git",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Business Essence Analysis (Duan Yongping Perspective)",
+      "path": "reports/UNH/UNH-earnings-2026Q3-duan-yongping.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "2026-12-19",
+      "date_source": "git",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Financial Quality Audit (Warren Buffett Perspective)",
+      "path": "reports/UNH/UNH-earnings-2026Q3-buffett.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "2026-12-19",
+      "date_source": "git",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group Incorporated (NYSE: UNH) — Investment Risks, Regulatory Overhangs & Management Quality Assessment (Li Lu Perspective)",
+      "path": "reports/UNH/04-risk-management-li-lu.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "组织管理",
+      "date": "2026-12-19",
+      "date_source": "git",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Industry Landscape & Competitive Dynamics",
+      "path": "reports/UNH/03-industry-competition-munger.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-19",
+      "date_source": "git",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group Incorporated (NYSE: UNH) — Financial Statements, Earnings Quality & Valuation Analysis (Warren Buffett Perspective)",
+      "path": "reports/UNH/02-financials-valuation-buffett.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "估值仓位",
+      "date": "2026-12-19",
+      "date_source": "git",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Business Model, Moat & Customer Value Analysis",
+      "path": "reports/UNH/01-business-model-duan-yongping.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-19",
+      "date_source": "git",
       "ticker": ""
     },
     {
@@ -363,6 +484,17 @@
       "series": "",
       "type": "深度系列",
       "date": "2026-12-12",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Adobe (ADBE) Quality Screen — 7 Elimination Metrics",
+      "path": "reports/Adobe/Adobe-quality-screen-20261210.md",
+      "bucket": "公司",
+      "group": "Adobe",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-10",
       "date_source": "文件名",
       "ticker": ""
     },
@@ -28150,127 +28282,6 @@
       "type": "财报",
       "date": "2024-11-21",
       "date_source": "正文",
-      "ticker": ""
-    },
-    {
-      "title": "UnitedHealth Stopped the Bleeding—So Why Aren't the Value Masters Buying at $338?",
-      "path": "reports/UNH/UNH-earnings-2026Q3.md",
-      "bucket": "公司",
-      "group": "UNH",
-      "series": "",
-      "type": "财报",
-      "date": "",
-      "date_source": "缺失",
-      "ticker": ""
-    },
-    {
-      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Earnings Deep-Dive Research Draft",
-      "path": "reports/UNH/UNH-earnings-2026Q3-research-draft.md",
-      "bucket": "公司",
-      "group": "UNH",
-      "series": "",
-      "type": "财报",
-      "date": "",
-      "date_source": "缺失",
-      "ticker": ""
-    },
-    {
-      "title": "Reader Review Report: UnitedHealth Group (UNH) Q3 2026 Article",
-      "path": "reports/UNH/UNH-earnings-2026Q3-reader-review.md",
-      "bucket": "公司",
-      "group": "UNH",
-      "series": "",
-      "type": "财报",
-      "date": "",
-      "date_source": "缺失",
-      "ticker": ""
-    },
-    {
-      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Competitive Landscape & Inversion Analysis (Charlie Munger Perspective)",
-      "path": "reports/UNH/UNH-earnings-2026Q3-munger.md",
-      "bucket": "公司",
-      "group": "UNH",
-      "series": "",
-      "type": "财报",
-      "date": "",
-      "date_source": "缺失",
-      "ticker": ""
-    },
-    {
-      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Risk Signal Hunt & Management Credibility Audit (Li Lu Perspective)",
-      "path": "reports/UNH/UNH-earnings-2026Q3-li-lu.md",
-      "bucket": "公司",
-      "group": "UNH",
-      "series": "",
-      "type": "财报",
-      "date": "",
-      "date_source": "缺失",
-      "ticker": ""
-    },
-    {
-      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Business Essence Analysis (Duan Yongping Perspective)",
-      "path": "reports/UNH/UNH-earnings-2026Q3-duan-yongping.md",
-      "bucket": "公司",
-      "group": "UNH",
-      "series": "",
-      "type": "财报",
-      "date": "",
-      "date_source": "缺失",
-      "ticker": ""
-    },
-    {
-      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Financial Quality Audit (Warren Buffett Perspective)",
-      "path": "reports/UNH/UNH-earnings-2026Q3-buffett.md",
-      "bucket": "公司",
-      "group": "UNH",
-      "series": "",
-      "type": "财报",
-      "date": "",
-      "date_source": "缺失",
-      "ticker": ""
-    },
-    {
-      "title": "UnitedHealth Group Incorporated (NYSE: UNH) — Investment Risks, Regulatory Overhangs & Management Quality Assessment (Li Lu Perspective)",
-      "path": "reports/UNH/04-risk-management-li-lu.md",
-      "bucket": "公司",
-      "group": "UNH",
-      "series": "",
-      "type": "组织管理",
-      "date": "",
-      "date_source": "缺失",
-      "ticker": ""
-    },
-    {
-      "title": "UnitedHealth Group (NYSE: UNH) — Industry Landscape & Competitive Dynamics",
-      "path": "reports/UNH/03-industry-competition-munger.md",
-      "bucket": "公司",
-      "group": "UNH",
-      "series": "",
-      "type": "研究",
-      "date": "",
-      "date_source": "缺失",
-      "ticker": ""
-    },
-    {
-      "title": "UnitedHealth Group Incorporated (NYSE: UNH) — Financial Statements, Earnings Quality & Valuation Analysis (Warren Buffett Perspective)",
-      "path": "reports/UNH/02-financials-valuation-buffett.md",
-      "bucket": "公司",
-      "group": "UNH",
-      "series": "",
-      "type": "估值仓位",
-      "date": "",
-      "date_source": "缺失",
-      "ticker": ""
-    },
-    {
-      "title": "UnitedHealth Group (NYSE: UNH) — Business Model, Moat & Customer Value Analysis",
-      "path": "reports/UNH/01-business-model-duan-yongping.md",
-      "bucket": "公司",
-      "group": "UNH",
-      "series": "",
-      "type": "研究",
-      "date": "",
-      "date_source": "缺失",
       "ticker": ""
     }
   ]
