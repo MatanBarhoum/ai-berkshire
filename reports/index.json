@@ -1,8 +1,41 @@
 {
-  "count": 2543,
-  "published": 2332,
+  "count": 2570,
+  "published": 2359,
   "drafts": 211,
   "reports": [
+    {
+      "title": "住宅建造（Homebuilding）行业漏斗筛选：全球 80 家到 3 家",
+      "path": "reports/住宅建造-funnel-20261219.md",
+      "bucket": "专题",
+      "group": "综合与横评",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-19",
+      "date_source": "front-matter",
+      "ticker": ""
+    },
+    {
+      "title": "NVR 去劣筛选：7条指标全部通过",
+      "path": "reports/NVR/NVR-quality-screen-20261219.md",
+      "bucket": "公司",
+      "group": "NVR",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-19",
+      "date_source": "front-matter",
+      "ticker": ""
+    },
+    {
+      "title": "Crocs, Inc. (NASDAQ: CROX) — 10-Year Capital Allocation Scorecard & Owner Earnings Audit",
+      "path": "reports/Crocs/Crocs-capital-allocation-20261219.md",
+      "bucket": "公司",
+      "group": "Crocs",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-19",
+      "date_source": "文件名",
+      "ticker": ""
+    },
     {
       "title": "大空头：京东市销率不足0.20倍，百度总现金比市值高约25%",
       "path": "reports/恒生科技/恒生科技-公众号-纯文字版-20261219.md",
@@ -48,6 +81,127 @@
       "ticker": ""
     },
     {
+      "title": "Crocs, Inc. (NASDAQ: CROX) — Incentive, Mental-Models & Lollapalooza Audit",
+      "path": "reports/Crocs/Crocs-incentives-20261218.md",
+      "bucket": "公司",
+      "group": "Crocs",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-18",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Copart, Inc. (NASDAQ: CPRT) — Investment Research Report (Four-Master Framework, Refreshed)",
+      "path": "reports/Copart/Copart-research-20261218.md",
+      "bucket": "公司",
+      "group": "Copart",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-18",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Copart, Inc. (NASDAQ: CPRT) — Incentive, Mental-Models & Lollapalooza Audit",
+      "path": "reports/Copart/Copart-incentives-20261218.md",
+      "bucket": "公司",
+      "group": "Copart",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-18",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Copart, Inc. (NASDAQ: CPRT) — 10-Year Capital Allocation Scorecard & Owner Earnings Audit",
+      "path": "reports/Copart/Copart-capital-allocation-20261218.md",
+      "bucket": "公司",
+      "group": "Copart",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-18",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Adobe Inc. (NASDAQ: ADBE) — Incentive, Mental-Models & Lollapalooza Audit",
+      "path": "reports/Adobe/Adobe-incentives-20261218.md",
+      "bucket": "公司",
+      "group": "Adobe",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-18",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Adobe Inc. (NASDAQ: ADBE) — 10-Year Capital Allocation Scorecard & Owner Earnings Audit",
+      "path": "reports/Adobe/Adobe-capital-allocation-20261218.md",
+      "bucket": "公司",
+      "group": "Adobe",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-18",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Alphabet Inc. (Google) — Investment Research Report",
+      "path": "reports/Google/Google-research-20261217.md",
+      "bucket": "公司",
+      "group": "Google",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-17",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Crocs, Inc. (NASDAQ: CROX) — Comprehensive Investment Research Report",
+      "path": "reports/Crocs/Crocs-research-20261217.md",
+      "bucket": "公司",
+      "group": "Crocs",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-17",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group Incorporated (NYSE: UNH) — Comprehensive Investment Research Report",
+      "path": "reports/UNH/UNH-research-20261216.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-16",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group Incorporated (NYSE: UNH) — Multi-Agent Investment Research Final Report",
+      "path": "reports/UNH/UNH-investment-team-20261216.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-16",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Copart, Inc. (NASDAQ: CPRT) — Comprehensive Investment Research Report",
+      "path": "reports/Copart/Copart-research-20261216.md",
+      "bucket": "公司",
+      "group": "Copart",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-16",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
       "title": "伯里再谈港股｜为什么同时持有京东和美团，却对快手格外谨慎？",
       "path": "reports/恒生科技/迈克尔伯里港股第三篇-摘译与解读-20261216.md",
       "bucket": "专题",
@@ -55,6 +209,28 @@
       "series": "",
       "type": "研究",
       "date": "2026-12-16",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Adobe Inc. (NASDAQ: ADBE) — Comprehensive Investment Research Report",
+      "path": "reports/Adobe/Adobe-research-20261215.md",
+      "bucket": "公司",
+      "group": "Adobe",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-15",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Warren Buffett Pre-Buy Value Investing Checklist: Adobe Inc. (NASDAQ: ADBE)",
+      "path": "reports/Adobe/Adobe-checklist-20261215.md",
+      "bucket": "公司",
+      "group": "Adobe",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-15",
       "date_source": "文件名",
       "ticker": ""
     },
@@ -27974,6 +28150,127 @@
       "type": "财报",
       "date": "2024-11-21",
       "date_source": "正文",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Stopped the Bleeding—So Why Aren't the Value Masters Buying at $338?",
+      "path": "reports/UNH/UNH-earnings-2026Q3.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "",
+      "date_source": "缺失",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Earnings Deep-Dive Research Draft",
+      "path": "reports/UNH/UNH-earnings-2026Q3-research-draft.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "",
+      "date_source": "缺失",
+      "ticker": ""
+    },
+    {
+      "title": "Reader Review Report: UnitedHealth Group (UNH) Q3 2026 Article",
+      "path": "reports/UNH/UNH-earnings-2026Q3-reader-review.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "",
+      "date_source": "缺失",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Competitive Landscape & Inversion Analysis (Charlie Munger Perspective)",
+      "path": "reports/UNH/UNH-earnings-2026Q3-munger.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "",
+      "date_source": "缺失",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Risk Signal Hunt & Management Credibility Audit (Li Lu Perspective)",
+      "path": "reports/UNH/UNH-earnings-2026Q3-li-lu.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "",
+      "date_source": "缺失",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Business Essence Analysis (Duan Yongping Perspective)",
+      "path": "reports/UNH/UNH-earnings-2026Q3-duan-yongping.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "",
+      "date_source": "缺失",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Q3 2026 Financial Quality Audit (Warren Buffett Perspective)",
+      "path": "reports/UNH/UNH-earnings-2026Q3-buffett.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "财报",
+      "date": "",
+      "date_source": "缺失",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group Incorporated (NYSE: UNH) — Investment Risks, Regulatory Overhangs & Management Quality Assessment (Li Lu Perspective)",
+      "path": "reports/UNH/04-risk-management-li-lu.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "组织管理",
+      "date": "",
+      "date_source": "缺失",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Industry Landscape & Competitive Dynamics",
+      "path": "reports/UNH/03-industry-competition-munger.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "研究",
+      "date": "",
+      "date_source": "缺失",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group Incorporated (NYSE: UNH) — Financial Statements, Earnings Quality & Valuation Analysis (Warren Buffett Perspective)",
+      "path": "reports/UNH/02-financials-valuation-buffett.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "估值仓位",
+      "date": "",
+      "date_source": "缺失",
+      "ticker": ""
+    },
+    {
+      "title": "UnitedHealth Group (NYSE: UNH) — Business Model, Moat & Customer Value Analysis",
+      "path": "reports/UNH/01-business-model-duan-yongping.md",
+      "bucket": "公司",
+      "group": "UNH",
+      "series": "",
+      "type": "研究",
+      "date": "",
+      "date_source": "缺失",
       "ticker": ""
     }
   ]

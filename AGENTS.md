@@ -5,11 +5,12 @@
 AI Berkshire（`xbtlin/ai-berkshire`）汇集了基于巴菲特、芒格、段永平和李录四位大师框架的价值投资研究工作流。`AGENTS.md` 是 Claude Code、Codex 和其他客户端共享规范的唯一来源。`CLAUDE.md` 通过 `@AGENTS.md` 引入这些规范，仅补充 Claude Code 专属说明。
 
 - `skills/*.md` 是共享工作流的唯一源文件，也是 Claude Code 的斜杠命令定义。
+- `.claude/skills/*/SKILL.md` 由 `scripts/sync-claude-skills.py` 从 `skills/*.md` 生成，Claude Code 打开本仓库即自动加载，禁止手改。
 - `codex-skills/*/SKILL.md` 由脚本生成，明确标注为 Codex 专属且没有同名 `skills/*.md` 的手写 Skill（如 `investment-memo-craft`）除外。
 - `codex-prompts/*.md` 是自动生成的斜杠命令兼容入口，优先使用 Skill。
-- `tools/*.py` 提供精确计算（`financial_rigor.py`）、台股取数（`twstock_data.py`）、报告审计（`report_audit.py`）和索引维护（`reports_index.py`）等共享工具。
+- `tools/*.py` 提供精确计算（`financial_rigor.py`）、终值与 IRR（`terminal_value.py`）、资本配置（`capital_allocation.py`）、台股取数（`twstock_data.py`）、报告审计（`report_audit.py`）和索引维护（`reports_index.py`）等共享工具。
 - `reports/` 存放投研报告，`assets/` 存放图片等静态资源。
-- `scripts/sync-codex-*.py` 同步 Codex Skill 和提示词。`scripts/install-*.{sh,bat}` 用于本地安装 Claude Code 命令、Codex Skill 和提示词。
+- `scripts/sync-codex-*.py` 同步 Codex Skill 和提示词，`scripts/sync-claude-skills.py` 同步 Claude Code 项目 Skill。`scripts/install-*.{sh,bat}` 用于本地安装 Claude Code 命令、Codex Skill 和提示词。
 
 ## 投研分析核心原则（最高优先级）
 
@@ -81,6 +82,8 @@ reports/
 | /thesis-tracker | `{公司名}-thesis.md`（长期维护） | `reports/腾讯/腾讯-thesis.md` |
 | /portfolio-review | `portfolio-latest.md`（根目录，持续更新） | `reports/portfolio-latest.md` |
 | /management-deep-dive | `{公司名}-management-{YYYYMMDD}.md` | `reports/腾讯/腾讯-management-20260409.md` |
+| /capital-allocation | `{公司名}-capital-allocation-{YYYYMMDD}.md` | `reports/Adobe/Adobe-capital-allocation-20261218.md` |
+| /incentive-audit | `{公司名}-incentives-{YYYYMMDD}.md` | `reports/Adobe/Adobe-incentives-20261218.md` |
 
 ## /investment-team 文件结构
 
@@ -96,7 +99,7 @@ reports/{公司名}/
 
 ## 多客户端兼容与同步规范
 
-- 修改 `skills/` 后必须运行 `python3 scripts/sync-codex-skills.py`。需要更新斜杠命令提示词时，再运行 `python3 scripts/sync-codex-prompts.py`。禁止直接修改生成的 `codex-skills/*/SKILL.md`。
+- 修改 `skills/` 后必须运行 `python3 scripts/sync-codex-skills.py` 和 `python3 scripts/sync-claude-skills.py`（重新生成 `.claude/skills/`）。需要更新斜杠命令提示词时，再运行 `python3 scripts/sync-codex-prompts.py`。禁止直接修改生成的 `codex-skills/*/SKILL.md`。
 - 手写的 Codex 专属 Skill 必须保留专属标记。仅在决定将工作流扩展到 Claude Code 时才创建同名 `skills/*.md`。
 - 客户端不支持 Claude Code 团队编排 API（`TeamCreate`、`TaskCreate`、`TaskUpdate`、`SendMessage`、`TeamDelete`）时，按 `scripts/sync-codex-skills.py` 的适配说明，将各角色拆为独立并行子任务。没有子代理时顺序执行。跳过建队、消息传递和清理步骤，保留各角色的全部研究要求。
 - 优先在仓库根目录执行 `python3 tools/...`，同时兼容文档中的检出路径 `~/ai-berkshire/tools/...`。
@@ -104,6 +107,7 @@ reports/{公司名}/
 
 ```bash
 python3 scripts/sync-codex-skills.py --check
+python3 scripts/sync-claude-skills.py --check
 python3 scripts/sync-codex-prompts.py --check
 python3 tools/reports_index.py --check
 ```
