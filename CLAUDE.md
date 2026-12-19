@@ -8,8 +8,10 @@ GitHub: xbtlin/ai-berkshire
 ## 项目结构
 
 ```
-skills/          — 投研 Skill 定义（.md），复制到 ~/.claude/commands/ 使用
-tools/           — 辅助工具（financial_rigor.py 精确计算、twstock_data.py 台股FinMind取数）
+skills/          — 投研 Skill 定义（.md），唯一权威源（Claude Code / Codex 共用）
+.claude/skills/  — 由 scripts/sync-claude-skills.py 从 skills/ 生成，Claude Code 打开本仓库即自动加载（/<skill名> 调用），勿手改
+codex-skills/    — 由 scripts/sync-codex-skills.py 生成的 Codex 版本
+tools/           — 辅助工具（financial_rigor.py 精确计算、terminal_value.py 终值与IRR、capital_allocation.py 资本配置、twstock_data.py 台股FinMind取数、report_audit.py 报告审计）
 reports/         — 投资研究报告输出
 assets/          — 图片等静态资源
 ```
@@ -53,6 +55,8 @@ reports/
 | /thesis-tracker | `{公司名}-thesis.md`（长期维护） | `reports/腾讯/腾讯-thesis.md` |
 | /portfolio-review | `portfolio-latest.md`（根目录，持续更新） | `reports/portfolio-latest.md` |
 | /management-deep-dive | `{公司名}-management-{YYYYMMDD}.md` | `reports/腾讯/腾讯-management-20260409.md` |
+| /capital-allocation | `{公司名}-capital-allocation-{YYYYMMDD}.md` | `reports/Adobe/Adobe-capital-allocation-20261218.md` |
+| /incentive-audit | `{公司名}-incentives-{YYYYMMDD}.md` | `reports/Adobe/Adobe-incentives-20261218.md` |
 
 ## /investment-team 文件结构
 
@@ -74,6 +78,9 @@ reports/{公司名}/
 - 禁止使用"我认为"、"我觉得"、"显然"等主观表述，改用"数据显示"、"证据表明"、"根据XX来源"
 - **呈现正反两面**：每个核心判断都必须附带反面论据（"但另一方面..."），让读者自己权衡
 - 对不确定的事情诚实说"不确定"或"数据不足"，不要用推测填充确定性
+- **先确认日期**：开始任何研究前先用 Bash 运行 `date`，以此为"最新"数据基准，并在报告开头写明数据截止日期；禁止凭训练数据假设当前日期
+- **精确计算**：市值、PE/PB/ROE、情景估值一律用 `python3 tools/financial_rigor.py ...`（decimal.Decimal），禁止心算
+- **报告审计**：报告定稿前运行 `python3 tools/report_audit.py <报告路径>`
 - 所有skill（investment-team、investment-research、earnings-review等）在执行时都必须遵守以上原则
 
 ## 报告语言与风格
@@ -87,7 +94,7 @@ reports/{公司名}/
 
 ## GitHub 操作
 
-- 本地克隆路径：`~/ai-berkshire/`
+- 本地克隆路径：本仓库根目录（所有命令从仓库根目录运行，工具路径用相对路径 `tools/...`）
 - 远程仓库：`https://github.com/xbtlin/ai-berkshire.git`
 - 推送前先 `git pull --rebase origin main`（远程经常有新提交）
 - commit message 用中文，描述清楚改了什么
@@ -97,7 +104,6 @@ reports/{公司名}/
 
 ```bash
 # 推送报告到GitHub
-cd ~/ai-berkshire
 python3 tools/reports_index.py          # 先刷新研究索引（必做）
 git add reports/xxx.md reports/README.md reports/index.json README.md
 git commit -m "添加xxx报告"
@@ -109,6 +115,21 @@ git push origin main
 # 只检查索引是否过期，不写盘（CI 也跑这条）
 python3 tools/reports_index.py --check
 ```
+
+## Skill 维护（Claude Code）
+
+```bash
+# 修改 skills/*.md 后重新生成（三者都要跑）
+python3 scripts/sync-claude-skills.py
+python3 scripts/sync-codex-skills.py
+python3 scripts/sync-codex-prompts.py
+# 只检查是否过期
+python3 scripts/sync-claude-skills.py --check
+```
+
+- 多 Agent 类 skill（/investment-team、/earnings-team、/incentive-audit 等）的后台子 Agent 无法弹出权限确认：
+  须先在 `.claude/settings.local.json` 的 `permissions.allow` 加入 `"WebSearch"`（及 `"WebFetch"`），否则子 Agent 会静默失去联网能力
+- 若 `~/.claude/commands/` 里还有同名旧版命令，可能与本仓库 `.claude/skills/` 冲突，以本仓库版本为准
 
 ## 注意事项
 

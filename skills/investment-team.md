@@ -82,6 +82,7 @@
      - 估值验算：`python3 tools/financial_rigor.py verify-valuation --price {价格} --eps {EPS} --bvps {每股净资产}`
      - 关键数据交叉验证：`python3 tools/financial_rigor.py cross-validate --field {字段} --values '{JSON}' --unit {单位}`
      - 三情景估值：`python3 tools/financial_rigor.py three-scenario --price {价格} --eps {EPS} --shares {股本亿} --growth {乐观} {中性} {悲观} --pe {乐观PE} {中性PE} {悲观PE}`（悲观须锚定绝对基本面与同口径历史大底倍数、不随现价漂移；乐观 3 年后隐含收入须核验不超过行业环节 TAM × 合理份额上限的 80%）
+     - 十年终值与 IRR 推演（附加校验）：使用 `python3 tools/terminal_value.py` 计算永续终值倍数、十年 IRR 及折现率敏感性翻转测试（`pe` / `irr` / `flip` 子命令），检验结论是否对折现率假设过度敏感
      - 将工具输出结果直接嵌入报告中作为验证记录
 
 #### 任务3：行业与竞争分析

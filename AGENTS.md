@@ -27,6 +27,8 @@ validation tools. Keep compatibility with both Claude Code and Codex users.
 - Treat `skills/*.md` as the canonical workflow source.
 - After changing any file in `skills/`, run:
   `python3 scripts/sync-codex-skills.py`
+  and `python3 scripts/sync-claude-skills.py` (regenerates the Claude Code
+  project skills in `.claude/skills/`).
 - If slash prompt compatibility is needed, also run:
   `python3 scripts/sync-codex-prompts.py`
 - Do not manually edit generated `codex-skills/*/SKILL.md` unless also updating
