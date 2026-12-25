@@ -1,8 +1,19 @@
 {
-  "count": 2571,
-  "published": 2360,
+  "count": 2572,
+  "published": 2361,
   "drafts": 211,
   "reports": [
+    {
+      "title": "T-Mobile US (NASDAQ: TMUS) — Four-Master Investment Research Report",
+      "path": "reports/T-Mobile/T-Mobile-research-20261225.md",
+      "bucket": "公司",
+      "group": "T-Mobile",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-25",
+      "date_source": "文件名",
+      "ticker": ""
+    },
     {
       "title": "住宅建造（Homebuilding）行业漏斗筛选：全球 80 家到 3 家",
       "path": "reports/住宅建造-funnel-20261219.md",

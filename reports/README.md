@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2360 份报告** · **119 家公司** · **29 个专题** · 最近更新 2026-12-19
+**2361 份报告** · **120 家公司** · **29 个专题** · 最近更新 2026-12-25
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,6 +14,7 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-25 | [T-Mobile US (NASDAQ: TMUS) — Four-Master Investment Research Report](T-Mobile/T-Mobile-research-20261225.md) | T-Mobile | 研究 |
 | 2026-12-19 | [住宅建造（Homebuilding）行业漏斗筛选：全球 80 家到 3 家](住宅建造-funnel-20261219.md) | 综合与横评 | 筛选 |
 | 2026-12-19 | [UnitedHealth Stopped the Bleeding—So Why Aren't the Value Masters Buying at $338?](UNH/UNH-earnings-2026Q3.md) | UNH | 财报 |
 | 2026-12-19 | [UnitedHealth Group (NYSE: UNH) — Q3 2026 Earnings Deep-Dive Research Draft](UNH/UNH-earnings-2026Q3-research-draft.md) | UNH | 财报 |
@@ -53,7 +54,6 @@
 | 2026-12-03 | [智谱（Z.AI，02513.HK）投资研究报告](智谱/智谱-research-20261203.md) | 智谱 | 研究 |
 | 2026-12-03 | [MiniMax（稀宇科技，00100.HK）费雪寻找普通股15条原则深度分析](MINIMAX/MiniMax-费雪15条原则深度分析-20261203.md) | MiniMax | 研究 |
 | 2026-12-03 | [泡泡玛特（09992.HK）费雪寻找普通股15条原则深度研究](泡泡玛特/泡泡玛特-费雪15条原则深度分析-20261203.md) | 泡泡玛特 | 研究 |
-| 2026-12-03 | [快手科技（01024.HK）费雪寻找普通股15条原则深度研究](快手/快手-费雪15条原则深度分析-20261203.md) | 快手 | 研究 |
 
 ---
 
@@ -1894,6 +1894,13 @@
 <summary><b>RKLB</b> · 1 份 · 最近 2026-06-24</summary>
 
 - `2026-06-24` [Rocket Lab USA (RKLB) 投资研究报告](RKLB/RKLB-investment-research.md) — 研究
+
+</details>
+
+<details>
+<summary><b>T-Mobile</b> · 1 份 · 最近 2026-12-25</summary>
+
+- `2026-12-25` [T-Mobile US (NASDAQ: TMUS) — Four-Master Investment Research Report](T-Mobile/T-Mobile-research-20261225.md) — 研究
 
 </details>
 

@@ -20,7 +20,7 @@
 
 > 📖 **想读报告，用 [阅读站](https://xbtlin.github.io/ai-berkshire/)**：成品报告按公司、专题、时间整理，电脑和手机都好读，可搜索、记住阅读进度。
 >
-> 📊 全部 2360 份报告（含底稿）· 119 家公司 · 29 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-19。
+> 📊 全部 2361 份报告（含底稿）· 120 家公司 · 29 个专题，GitHub 上的完整目录见 [研究报告索引](reports/README.md)，更新至 2026-12-25。
 
 <!-- REPORTS-BANNER:END -->
 
@@ -703,12 +703,13 @@ REM 可选：安装 Codex slash prompts
 
 <!-- REPORTS-INDEX:START 由 tools/reports_index.py 自动更新，勿手改 -->
 
-**📊 [全部研究索引 →](reports/README.md)** ｜ 2360 份报告 · 119 家公司 · 29 个专题 · 更新至 2026-12-19
+**📊 [全部研究索引 →](reports/README.md)** ｜ 2361 份报告 · 120 家公司 · 29 个专题 · 更新至 2026-12-25
 
 最近更新：
 
 | 日期 | 报告 | 归属 |
 |------|------|------|
+| 2026-12-25 | [T-Mobile US (NASDAQ: TMUS) — Four-Master Investment Research Report](reports/T-Mobile/T-Mobile-research-20261225.md) | T-Mobile |
 | 2026-12-19 | [住宅建造（Homebuilding）行业漏斗筛选：全球 80 家到 3 家](reports/住宅建造-funnel-20261219.md) | 综合与横评 |
 | 2026-12-19 | [UnitedHealth Stopped the Bleeding—So Why Aren't the Value Masters Buying at $338?](reports/UNH/UNH-earnings-2026Q3.md) | UNH |
 | 2026-12-19 | [UnitedHealth Group (NYSE: UNH) — Q3 2026 Earnings Deep-Dive Research Draft](reports/UNH/UNH-earnings-2026Q3-research-draft.md) | UNH |
