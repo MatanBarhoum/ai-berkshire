@@ -3,6 +3,7 @@
 
 覆盖：
   - stress_pass / flip_analysis：r±Δ 下结论翻转与稳定；币种区间外档位不参与判定
+  - buy_gate：r±2pp 三档全部未通过才阻断买入，含区间外档位，不随 --delta 变
   - flip CLI：--currency 必填、区间外标注、内联参数 / --config 支持新公司
   - 既有 pe / evaluate 不被破坏
 
@@ -98,6 +99,35 @@ class TestFlipAnalysis(unittest.TestCase):
             TV.flip_analysis(TV.PRESET['腾讯'], r=0.10, delta=0.0)
 
 
+class TestBuyGate(unittest.TestCase):
+    """十年买入闸门：r−2pp / r / r+2pp 三档全部未通过才阻断买入。"""
+
+    def _gate(self, name, r, g_shift=-0.01):
+        return TV.buy_gate(TV.PRESET[name], r=r, g_shift=g_shift)
+
+    def test_blocks_when_fail_holds_at_all_three_rates(self):
+        gate = self._gate('拼多多', 0.10)
+        self.assertEqual(gate['passes'], [False, False, False])
+        self.assertEqual(gate['status'], 'blocked')
+
+    def test_out_of_band_pass_lifts_block(self):
+        """HKD 的 r−2pp=8% 在币种区间外，flip 判「稳定未通过」；闸门仍须看这一档，它通过就不阻断。"""
+        gate = self._gate('腾讯', 0.10)
+        self.assertEqual(gate['passes'], [True, False, False])
+        self.assertEqual(gate['status'], 'sensitive')
+
+    def test_open_when_base_passes(self):
+        self.assertEqual(self._gate('腾讯', 0.075)['status'], 'open')
+
+    def test_invalid_tier_never_blocks(self):
+        """r−2pp 档分母失效时，无法确认三档都未通过 → 不得阻断。"""
+        spec = dict(TV.PRESET['美团'], g=(0.015, 0.030, 0.040))
+        gate = TV.buy_gate(spec, r=0.06)
+        self.assertIsNone(gate['passes'][0])
+        self.assertIs(gate['passes'][1], False)
+        self.assertEqual(gate['status'], 'unverified')
+
+
 _TENCENT_INLINE = ['--roic', '0.20', '--g', '0.015,0.030,0.040', '--p', '0.35,0.50,0.15',
                    '--irr10', '0.3,9.3,15.4', '--k', '0.02']
 
@@ -116,7 +146,8 @@ class TestFlipCLI(unittest.TestCase):
         self.assertNotIn('【翻转】', out)
         self.assertEqual(out.count('区间外，仅供参考'), 2)
         self.assertIn('仓位压力测试', out)
-        self.assertIn('不是买入/持有/回避的唯一否决票', out)
+        self.assertIn('三档全部未通过才阻断买入', out)
+        self.assertIn('【买入闸门：不阻断】', out)
         self.assertIn('禁止为迎合买入结论', out)
 
     def test_flip_cli_reports_flip_inside_band(self):
@@ -126,9 +157,29 @@ class TestFlipCLI(unittest.TestCase):
         ])
         self.assertEqual(proc.returncode, 0, proc.stderr[-800:])
         self.assertIn('【翻转】', proc.stdout)
-        self.assertNotIn('区间外', proc.stdout.split('判定规则')[1])
+        self.assertNotIn('区间外', proc.stdout.split('判定规则')[1].split('【买入闸门')[0])
         self.assertIn('通过', proc.stdout)
         self.assertIn('未通过', proc.stdout)
+
+    def test_flip_cli_buy_gate_blocks(self):
+        proc = _run(['flip', '--name', '拼多多', '--r', '0.10', '--currency', 'USD',
+                     '--g-shift', '-0.01'])
+        self.assertEqual(proc.returncode, 0, proc.stderr[-800:])
+        self.assertIn('【买入闸门：阻断】', proc.stdout)
+        self.assertIn('不单独构成卖出理由', proc.stdout)
+
+    def test_flip_cli_buy_gate_ignores_smaller_delta(self):
+        """--delta 0.01 三档都未通过，但闸门固定按 ±2pp 判定，不得因此阻断。"""
+        proc = _run(['flip', '--name', '腾讯', '--r', '0.10', '--delta', '0.01',
+                     '--currency', 'HKD', '--g-shift', '-0.01'])
+        self.assertIn('始终未通过', proc.stdout)
+        self.assertIn('【买入闸门：不阻断】', proc.stdout)
+        self.assertNotIn('【买入闸门：阻断】', proc.stdout)
+
+    def test_flip_cli_buy_gate_open(self):
+        proc = _run(['flip', '--name', '腾讯', '--r', '0.075', '--currency', 'CNY',
+                     '--g-shift', '-0.01'])
+        self.assertIn('【买入闸门：放行】', proc.stdout)
 
     def test_flip_cli_requires_currency(self):
         proc = _run(['flip', '--name', '腾讯', '--r', '0.10'])

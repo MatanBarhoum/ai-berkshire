@@ -36,7 +36,7 @@
     # 多档 r 敏感性 + 排序稳定性检验
     python3 tools/terminal_value.py sweep --r 0.06,0.08,0.10,0.12 --g-shift -0.01 --rf 0.017
 
-    # 单公司 r±2pp：期望 IRR 能否覆盖资本成本、结论是否翻转（仓位压力测试，非买入否决）
+    # 单公司 r±2pp：期望 IRR 能否覆盖资本成本、结论是否翻转；并给出十年买入闸门（r±2pp 三档全部未通过才阻断买入）
     # --currency 给出币种合理区间，区间外的档位只作参考、不参与翻转判定
     python3 tools/terminal_value.py flip --name 腾讯 --r 0.10 --delta 0.02 --currency HKD --g-shift -0.01
 
@@ -116,6 +116,8 @@ PRESET = {
 }
 
 BASE_R = 0.10  # 预设 irr10 对应的折现率
+
+BUY_GATE_DELTA = 0.02  # 十年买入闸门的固定半宽。不随 --delta 变：缩小半宽会让阻断更容易成立
 
 # 无风险利率实测值（2026-08），用于风险调整后回报的分子
 RF = {
@@ -389,7 +391,7 @@ def stress_pass(mean_irr_pct, r):
     """仓位压力测试：期望 IRR（百分点）是否覆盖资本成本 r。
 
     返回 True/False；mean_irr_pct 为 None 时返回 None（模型失效）。
-    这是组合仓位压力测试，不是买入/回避的一票否决。
+    单档未通过只约束仓位；能否阻断买入由 buy_gate 看三档决定。
     """
     if mean_irr_pct is None:
         return None
@@ -438,6 +440,49 @@ def flip_analysis(spec, r, delta=0.02, g_shift=0.0, years=10, rf=None, band=None
                 flipped=flipped, labels=labels)
 
 
+def buy_gate(spec, r, g_shift=0.0, years=10, rf=None):
+    """十年买入闸门：r−2pp / r / r+2pp 三档全部未通过，才阻断买入。
+
+    与 flip 的翻转判定不同，这里不剔除币种区间外的档位：USD/HKD 区间只有 2.5pp 宽，
+    ±2pp 两侧总在区间外，剔除后只剩基准一档，等于用单一 r 否决买入。
+    区间外档位在这里只能解除阻断，不能用来论证买入。
+
+    返回 dict：status, rates, means, passes。status 取值：
+      open       基准 r 通过
+      blocked    三档全部未通过
+      sensitive  基准未通过，但另有档位通过（结论对折现率敏感）
+      unverified 有档位模型失效，无法确认三档全部未通过
+    """
+    res = flip_analysis(spec, r, BUY_GATE_DELTA, g_shift, years, rf)
+    passes = res["passes"]
+    if passes[1]:
+        status = "open"
+    elif any(p for p in passes):
+        status = "sensitive"
+    elif any(p is None for p in passes):
+        status = "unverified"
+    else:
+        status = "blocked"
+    return dict(status=status, rates=res["rates"], means=res["means"], passes=passes)
+
+
+def print_buy_gate(gate):
+    tiers = "；".join(
+        f"r={rate:.2%} → " + ("失效" if mean is None else f"{mean:+.2f}% {'通过' if ok else '未通过'}")
+        for rate, mean, ok in zip(gate["rates"], gate["means"], gate["passes"]))
+    verdict = {
+        "open": ("放行", "基准 r 通过。放行不是买入理由，仍按六个维度决策。"),
+        "blocked": ("阻断", "三档全部未通过：按 /investment-research 规则，不得建议买入或加仓。只挡买入，不单独构成卖出理由。"),
+        "sensitive": ("不阻断", "基准未通过，但另有档位通过：对折现率敏感，收紧仓位上限。"
+                                "该档通过只解除阻断，不能用来论证买入。"),
+        "unverified": ("未核验", "有档位模型失效，无法确认三档全部未通过：不阻断，收紧仓位上限，"
+                                 "并写进报告「限制」。"),
+    }
+    tag, text = verdict[gate["status"]]
+    print(f"\n【买入闸门：{tag}】{text}")
+    print(f"        固定按 ±{BUY_GATE_DELTA*100:g}pp 判定，含币种区间外档位：{tiers}")
+
+
 def _floats(text, n, what):
     vals = [float(x) for x in text.split(",")]
     if len(vals) != n:
@@ -461,7 +506,7 @@ def cmd_flip(args):
     """r±delta 敏感性：结论是否随折现率翻转。
 
     用途：在给出买入/持有/回避之前，暴露"结论买的是公司还是折现率"。
-    未通过压力测试 → 收紧仓位建议；不得单独把决策改成回避。
+    基准未通过 → 收紧仓位；r±2pp 三档全部未通过 → 阻断买入（见 buy_gate）。
     """
     band = CURRENCY_BANDS.get(args.currency.upper())
     if band is None:
@@ -497,7 +542,7 @@ def cmd_flip(args):
               f"audit C1 同样会拒绝。先修正 r 再跑 flip。\n")
         return 1
     print(f"判定规则：期望 IRR ≥ r → 通过仓位压力测试；否则未通过。")
-    print(f"角色：十年模型 = 仓位压力测试，不是买入/持有/回避的唯一否决票。\n")
+    print(f"角色：十年模型 = 仓位压力测试 + 买入闸门（r±{BUY_GATE_DELTA*100:g}pp 三档全部未通过才阻断买入）。\n")
     print(f"{'档位':<10}{'r':>8}{'期望IRR':>12}{'相对 r':>12}{'压力测试':>10}")
     print("-" * 54)
     for label, rate, mean, passed, ok in zip(
@@ -536,8 +581,8 @@ def cmd_flip(args):
         if judged < 2:
             print(f"        注意：两侧档位都在区间外，区间内只有基准一档参与判定；"
                   f"可用更小的 --delta 在区间内复核。")
-        if not base_pass:
-            print(f"        未通过仍只约束仓位，不自动等于回避；须与其他五个维度并列决策。")
+
+    print_buy_gate(buy_gate(spec, args.r, args.g_shift, args.years, rf))
 
     print("\n提醒：禁止为迎合买入结论而把 r 调出币种合理区间；"
           "敏感性是为了一致性审计，不是为了「调低 r 去买」。\n")
@@ -734,7 +779,7 @@ def main():
     add_common(p, need_r=False)
     p.set_defaults(func=cmd_sweep)
 
-    p = sub.add_parser("flip", help="r±Δ 敏感性：压力测试结论是否翻转（非买入否决）")
+    p = sub.add_parser("flip", help="r±Δ 敏感性：压力测试结论是否翻转 + 十年买入闸门")
     p.add_argument("--name", required=True,
                    help="公司名：内置预设 / --config 中的键；用内联参数时仅作标题")
     p.add_argument("--r", type=float, required=True, help="基准资本成本，小数（如 0.10）")
