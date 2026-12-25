@@ -1,0 +1,425 @@
+// OE Yield + Quality Screen — one Pine Screener pass for /quality-screen
+// Combines:
+//   (a) True Owner Earnings Yield, same math and defaults as "Owner Earnings Yield &
+//       Capital Allocation Scope" (TTM, 100% maint. CapEx, M&A excluded, SBC = non-cash CF proxy, diluted shares)
+//   (b) The 7 elimination rules + exemptions A/B/C from skills/quality-screen.md
+//       (goal of the skill: never reject a first-class company; reject the sure losers)
+//
+// HOW TO USE IN PINE SCREENER
+//   1. Save this script and add it to Favorites. Open Pine Screener, select it.
+//      After each code change: remove the indicator from the screener and select it again
+//      (the screener keeps the old saved version until you do).
+//   2. Set the screener interval to 1M (REQUIRED).
+//   3. Filter:  "OE+QS Pass" Above 0   (OE yield >= input minimum AND quality pass)
+//
+// QS Status codes: 0 = Fail | 1 = Clean pass | 2 = Pass via exemption (A/B/C/M&A)
+//                  3 = Pass with missing data (flag) | 4 = Not enough data
+//                  5 = Wrong interval (use 1M)
+//
+// DESIGN NOTE: Pine Screener calculates only the last 500 chart bars. On 1M that is
+// ~41 years, enough for 10 FY reports. Each new FY report is stored in arrays when it
+// is published (same method as the OE Yield script). On 1D/1W there is not enough history.
+//
+// (c) Matan
+
+//@version=6
+indicator("OE Yield + Quality Screen (Pine Screener)", shorttitle="OE+QS", overlay=false)
+
+// ============================================
+//  1. INPUTS (defaults = /quality-screen thresholds)
+// ============================================
+string G0 = "Owner Earnings Yield (OE script defaults)"
+string G1 = "Elimination Rules (/quality-screen)"
+string G2 = "Exemptions"
+string G3 = "Data Handling"
+
+float oe_min          = input.float(5.0, "True OE Yield min (%)", step=0.5, group=G0,
+     tooltip="'OE+QS Pass' = 1 only when True OE Yield >= this value AND the quality screen passes.")
+int   maint_capex_pct = input.int(100, "Maintenance CapEx (% of CapEx)", minval=0, maxval=100, step=5, group=G0)
+bool  deduct_mna      = input.bool(false, "Deduct M&A (serial acquirer)", group=G0)
+bool  use_nci_sbc     = input.bool(true, "SBC = FactSet non-cash CF proxy (off = no SBC)", group=G0)
+bool  prefer_diluted  = input.bool(true, "Diluted share count (off = basic)", group=G0)
+
+float roe_min   = input.float(8.0,  "① 10Y avg ROE min (%)",            step=0.5,  group=G1)
+float icov_min  = input.float(2.0,  "③ Interest cover (EBIT/Int) min (x)", step=0.5, group=G1, tooltip="Not applied to banks and insurers.")
+float gm_min    = input.float(15.0, "④ 5Y avg gross margin min (%)",    step=0.5,  group=G1)
+float ocfni_min = input.float(0.7,  "⑤ 5Y OCF / Net income min (x)",    step=0.05, group=G1)
+float nm_min    = input.float(5.0,  "⑥ 10Y avg net margin min (%)",     step=0.5,  group=G1)
+float dil_max   = input.float(20.0, "⑦ 5Y share count growth max (%)",  step=1.0,  group=G1)
+
+bool  use_exA   = input.bool(true, "Exemption A (rule ①): young + GM>30% + OCF>0 last 2Y", group=G2,
+     tooltip="'Listed < 10 years' is estimated as: fewer than 10 FY reports in TradingView data.")
+bool  use_exB   = input.bool(true, "Exemption B (rule ⑥): GM>30% + net margin recovered/rising", group=G2,
+     tooltip="Recovered = last 2 FY net margins both >= rule ⑥ minimum. Rising = 3 FY net margins in strict upward order.")
+bool  use_exC   = input.bool(true, "Exemption C (rules ④⑥): ROE>20% + OCF/NI>1.0", group=G2,
+     tooltip="The third condition (membership / platform / high-turnover model) cannot be read from data. /quality-screen must confirm it for status-2 names with flag C.")
+float exA_gm    = input.float(30.0, "Exemptions A/B gross margin min (%)", step=1.0, group=G2)
+float exC_roe   = input.float(20.0, "Exemption C ROE min (%)",            step=1.0, group=G2)
+float exC_ocfni = input.float(1.0,  "Exemption C OCF/NI min (x)",         step=0.05, group=G2)
+bool  use_ex7   = input.bool(true, "Rule ⑦ M&A exemption (goodwill growth)", group=G2,
+     tooltip="Rule ⑦ only rejects dilution NOT caused by M&A. If goodwill grew by the % below over the same window, the dilution is treated as M&A-driven and flagged.")
+float gw_growth = input.float(50.0, "Rule ⑦ goodwill growth for M&A (%)", step=5.0, group=G2)
+
+string miss_mode = input.string("Pass (flag)", "Rule with missing data counts as", options=["Pass (flag)", "Fail"], group=G3,
+     tooltip="The skill says: missing data = 'data insufficient', not pass or fail. 'Pass (flag)' keeps these names (status 3) so /quality-screen can check them.")
+int   min_eval   = input.int(5, "Min. rules with data", minval=1, maxval=7, group=G3,
+     tooltip="Fewer rules with data than this = status 4 (not enough data). Removes ETFs, shells and names with no fundamentals.")
+bool  show_tbl    = input.bool(true, "Show rule table on chart", group=G3)
+
+// ============================================
+//  2. FISCAL-YEAR HISTORY (FY arrays, filled when each FY report is published)
+// ============================================
+string TID = syminfo.tickerid
+
+// Normalize sub-unit exchange currencies (LSE GBX/GBp, JSE ZAC, TASE ILA), as in the OE script
+string RAW_CUR    = syminfo.currency
+bool   is_sub_cur = RAW_CUR == "GBX" or RAW_CUR == "GBp" or RAW_CUR == "ZAC" or RAW_CUR == "ILA"
+string CUR        = RAW_CUR == "GBX" or RAW_CUR == "GBp" ? "GBP" : RAW_CUR == "ZAC" ? "ZAR" : RAW_CUR == "ILA" ? "ILS" : RAW_CUR
+float  close_norm = close * (is_sub_cur ? 0.01 : 1.0)
+
+// FY report events (same IDs as the OE Yield script): gaps_on gives a value only on the bar of a new FY report
+float cfoE = request.financial(TID, "CASH_F_OPERATING_ACTIVITIES", "FY", gaps=barmerge.gaps_on, currency=CUR, ignore_invalid_symbol=true)
+float fcfE = request.financial(TID, "FREE_CASH_FLOW",              "FY", gaps=barmerge.gaps_on, currency=CUR, ignore_invalid_symbol=true)
+
+// FY values: gaps_off gives the latest FY value on every bar
+float ocf  = request.financial(TID, "CASH_F_OPERATING_ACTIVITIES", "FY", gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+float fcf  = request.financial(TID, "FREE_CASH_FLOW",              "FY", gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+float ni   = request.financial(TID, "NET_INCOME",                  "FY", gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+float eq   = request.financial(TID, "TOTAL_EQUITY",                "FY", gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+float gw   = request.financial(TID, "GOODWILL",                    "FY", gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+float debt = request.financial(TID, "TOTAL_DEBT",                  "FY", gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+float roe  = request.financial(TID, "RETURN_ON_EQUITY",            "FY", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+float icov = request.financial(TID, "INTERST_COVER",               "FY", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+float gm   = request.financial(TID, "GROSS_MARGIN",                "FY", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+float nm   = request.financial(TID, "NET_MARGIN",                  "FY", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+float shT  = request.financial(TID, "TOTAL_SHARES_OUTSTANDING",    "FY", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+float shD  = request.financial(TID, "DILUTED_SHARES_OUTSTANDING",  "FY", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+
+// Index 0 = newest FY report
+var array<float> aROE = array.new<float>()
+var array<float> aEQ  = array.new<float>()
+var array<float> aNI  = array.new<float>()
+var array<float> aOCF = array.new<float>()
+var array<float> aFCF = array.new<float>()
+var array<float> aIC  = array.new<float>()
+var array<float> aGM  = array.new<float>()
+var array<float> aNM  = array.new<float>()
+var array<float> aSHT = array.new<float>()
+var array<float> aSHD = array.new<float>()
+var array<float> aGW  = array.new<float>()
+var int last_fy_t = na
+
+f_store(array<float> a, float v, bool overwrite) =>
+    if overwrite
+        array.set(a, 0, v)
+    else
+        array.unshift(a, v)
+        if array.size(a) > 12
+            array.pop(a)
+    0
+
+bool fy_event = (not na(cfoE) or not na(fcfE)) and (not na(ocf) or not na(fcf))
+if fy_event
+    // A second emission within ~200 days is a restatement of the same FY: overwrite it
+    bool ow = not na(last_fy_t) and (time - last_fy_t) < 17280000000 and array.size(aOCF) > 0
+    f_store(aROE, roe,  ow)
+    f_store(aEQ,  eq,   ow)
+    f_store(aNI,  ni,   ow)
+    f_store(aOCF, ocf,  ow)
+    f_store(aFCF, fcf,  ow)
+    f_store(aIC,  icov, ow)
+    f_store(aGM,  gm,   ow)
+    f_store(aNM,  nm,   ow)
+    f_store(aSHT, shT,  ow)
+    f_store(aSHD, shD,  ow)
+    f_store(aGW,  gw,   ow)
+    if not ow
+        last_fy_t := time
+
+f_at(array<float> a, int i) =>
+    i < array.size(a) ? array.get(a, i) : float(na)
+
+f_sum(array<float> a, int n) =>
+    float s = 0.0
+    int   c = 0
+    for i = 0 to n - 1
+        float v = f_at(a, i)
+        if not na(v)
+            s += v
+            c += 1
+    [c > 0 ? s : float(na), c]
+
+// ① 10Y avg ROE. Years with equity <= 0 (buyback-heavy firms) are skipped, not failed.
+float roe_s  = 0.0
+int   roe_c  = 0
+int   neg_eq = 0
+int   yrs_c  = 0
+for i = 0 to 9
+    float r = f_at(aROE, i)
+    float e = f_at(aEQ, i)
+    if not na(f_at(aNI, i)) or not na(r)
+        yrs_c += 1
+    if not na(e) and e <= 0
+        neg_eq += 1
+    else if not na(r)
+        roe_s += r
+        roe_c += 1
+float roe_avg = roe_c > 0 ? roe_s / roe_c : float(na)
+
+// ② 5Y cumulative FCF
+[fcf5, fcf_c] = f_sum(aFCF, 5)
+
+// ③ Interest cover, newest FY
+float icov0 = f_at(aIC, 0)
+
+// ④ 5Y avg gross margin
+[gm_s, gm_c] = f_sum(aGM, 5)
+float gm_avg = gm_c > 0 ? gm_s / gm_c : float(na)
+float gm0    = f_at(aGM, 0)
+
+// ⑤ 5Y OCF / NI (aggregate: sum OCF / sum NI, stable when one year NI is near 0)
+float so = 0.0
+float sn = 0.0
+int   oc = 0
+for i = 0 to 4
+    float o = f_at(aOCF, i)
+    float n = f_at(aNI, i)
+    if not na(o) and not na(n)
+        so += o
+        sn += n
+        oc += 1
+float ocf_ni = oc > 0 and sn > 0 ? so / sn : float(na)
+float ocf0   = f_at(aOCF, 0)
+float ocf1   = f_at(aOCF, 1)
+
+// ⑥ 10Y avg net margin
+[nm_s, nm_c] = f_sum(aNM, 10)
+float nm_avg = nm_c > 0 ? nm_s / nm_c : float(na)
+float nm0    = f_at(aNM, 0)
+float nm1    = f_at(aNM, 1)
+float nm2    = f_at(aNM, 2)
+
+// ⑦ Share count change over up to 5 FY reports (oldest available point; one share basis only)
+float sh0    = na
+float shk    = na
+int   k_used = 0
+if not na(f_at(aSHT, 0))
+    for k = 5 to 1
+        float v = f_at(aSHT, k)
+        if not na(v) and v > 0
+            sh0    := f_at(aSHT, 0)
+            shk    := v
+            k_used := k
+            break
+if k_used == 0 and not na(f_at(aSHD, 0))
+    for k = 5 to 1
+        float v = f_at(aSHD, k)
+        if not na(v) and v > 0
+            sh0    := f_at(aSHD, 0)
+            shk    := v
+            k_used := k
+            break
+float gw0 = f_at(aGW, 0)
+float gwk = k_used > 0 ? f_at(aGW, k_used) : float(na)
+
+// ============================================
+//  2b. TRUE OWNER EARNINGS YIELD (OE script math, TTM with FY fallback)
+// ============================================
+float cfoT   = request.financial(TID, "CASH_F_OPERATING_ACTIVITIES", "TTM", gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+float capexT = request.financial(TID, "CAPITAL_EXPENDITURES",        "TTM", gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+float fcfT   = request.financial(TID, "FREE_CASH_FLOW",              "TTM", gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+float capexF = request.financial(TID, "CAPITAL_EXPENDITURES",        "FY",  gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+
+float nciT = na
+float nciF = na
+if use_nci_sbc
+    nciT := request.financial(TID, "NON_CASH_ITEMS", "TTM", gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+    nciF := request.financial(TID, "NON_CASH_ITEMS", "FY",  gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+
+float mnaT = na
+float mnaF = na
+if deduct_mna
+    mnaT := request.financial(TID, "PURCHASE_OF_BUSINESS", "TTM", gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+    mnaF := request.financial(TID, "PURCHASE_OF_BUSINESS", "FY",  gaps=barmerge.gaps_off, currency=CUR, ignore_invalid_symbol=true)
+
+float shDQ = request.financial(TID, "DILUTED_SHARES_OUTSTANDING", "FQ", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+float shDH = request.financial(TID, "DILUTED_SHARES_OUTSTANDING", "FH", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+float shBQ = request.financial(TID, "BASIC_SHARES_OUTSTANDING",   "FQ", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+float shBH = request.financial(TID, "BASIC_SHARES_OUTSTANDING",   "FH", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+float shBF = request.financial(TID, "BASIC_SHARES_OUTSTANDING",   "FY", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+float shTQ = request.financial(TID, "TOTAL_SHARES_OUTSTANDING",   "FQ", gaps=barmerge.gaps_off, ignore_invalid_symbol=true)
+
+f_bundle(float raw_cfo, float raw_cx, float raw_fcf, float raw_mna, float raw_nci) =>
+    float b_cfo = not na(raw_cfo) ? raw_cfo : (not na(raw_fcf) and not na(raw_cx) ? raw_fcf + math.abs(raw_cx) : raw_fcf)
+    float b_cx  = not na(raw_cx)  ? math.abs(raw_cx) : (not na(raw_cfo) and not na(raw_fcf) ? math.max(0.0, raw_cfo - raw_fcf) : 0.0)
+    float b_mna = not na(raw_mna) ? math.abs(raw_mna) : 0.0
+    float b_nci = not na(raw_nci) ? math.max(0.0, raw_nci) : 0.0
+    [b_cfo, b_cx, b_mna, b_nci]
+
+[t_cfo, t_cx, t_mna, t_nci] = f_bundle(cfoT, capexT, fcfT, mnaT, nciT)
+[y_cfo, y_cx, y_mna, y_nci] = f_bundle(ocf,  capexF, fcf,  mnaF, nciF)
+bool  use_ttm = not na(t_cfo)
+float o_cfo   = use_ttm ? t_cfo : y_cfo
+float o_cx    = use_ttm ? t_cx  : y_cx
+float o_mna   = use_ttm ? t_mna : y_mna
+float o_sbc   = use_ttm ? t_nci : y_nci
+
+float oe = not na(o_cfo) ? o_cfo - o_cx * (maint_capex_pct / 100.0) - o_sbc - (deduct_mna ? o_mna : 0.0) : float(na)
+
+float sh_diluted = nz(shDQ, nz(shDH, shD))
+float sh_basic   = nz(shBQ, nz(shBH, shBF))
+float sh_traded  = nz(shTQ, shT)
+float sh_oe      = prefer_diluted ? nz(sh_diluted, nz(sh_basic, sh_traded)) : nz(sh_basic, nz(sh_diluted, sh_traded))
+float mc         = not na(sh_oe) and sh_oe > 0 ? close_norm * sh_oe : float(na)
+float oe_yld     = not na(oe) and not na(mc) and mc > 0 ? oe / mc * 100.0 : float(na)
+bool  oe_ok      = not na(oe_yld) and oe_yld >= oe_min
+
+// ============================================
+//  3. RULE EVALUATION
+//     state: 1 pass | 0 fail | 2 exempt pass | -1 missing data | 3 not applicable
+// ============================================
+// Banks/insurers: TradingView reports no gross margin for them, so rule ③ is not applied
+// when gross margin is missing for all 5 FY (bank-style income statement).
+bool is_fin = na(gm_avg)
+
+bool exA = use_exA and yrs_c < 10 and not na(gm0) and gm0 > exA_gm and not na(ocf0) and ocf0 > 0 and not na(ocf1) and ocf1 > 0
+bool exB = use_exB and not na(gm0) and gm0 > exA_gm and not na(nm0) and not na(nm1) and
+     ((nm0 >= nm_min and nm1 >= nm_min) or (not na(nm2) and nm0 > nm1 and nm1 > nm2))
+bool exC = use_exC and not na(roe_avg) and roe_avg > exC_roe and not na(ocf_ni) and ocf_ni > exC_ocfni
+
+float dil_pct = k_used > 0 ? (sh0 / shk - 1.0) * 100.0 : float(na)
+bool  gw_ma   = not na(gw0) and gw0 > 0 and (na(gwk) or gwk <= 0 or gw0 >= gwk * (1.0 + gw_growth / 100.0))
+bool  ex7     = use_ex7 and gw_ma
+
+int s1 = na(roe_avg) ? -1 : roe_avg >= roe_min ? 1 : exA ? 2 : 0
+int s2 = na(fcf5)    ? -1 : fcf5 >= 0 ? 1 : 0
+// No interest-cover value + zero debt = no interest to cover = pass (debt-free is NOT required)
+int s3 = is_fin      ?  3 : not na(icov0) ? (icov0 >= icov_min ? 1 : 0) : (not na(debt) and debt <= 0) ? 1 : -1
+int s4 = na(gm_avg)  ? -1 : gm_avg >= gm_min ? 1 : exC ? 2 : 0
+int s5 = na(ocf_ni)  ? -1 : ocf_ni >= ocfni_min ? 1 : 0
+int s6 = na(nm_avg)  ? -1 : nm_avg >= nm_min ? 1 : (exB or exC) ? 2 : 0
+int s7 = na(dil_pct) ? -1 : dil_pct <= dil_max ? 1 : ex7 ? 2 : 0
+
+f_cnt(int v) =>
+    [v == 0 ? 1 : 0, v == -1 ? 1 : 0, v == 2 ? 1 : 0]
+
+[f1, m1, e1] = f_cnt(s1)
+[f2, m2, e2] = f_cnt(s2)
+[f3, m3, e3] = f_cnt(s3)
+[f4, m4, e4] = f_cnt(s4)
+[f5, m5, e5] = f_cnt(s5)
+[f6, m6, e6] = f_cnt(s6)
+[f7, m7, e7] = f_cnt(s7)
+
+int n_fail = f1 + f2 + f3 + f4 + f5 + f6 + f7
+int n_miss = m1 + m2 + m3 + m4 + m5 + m6 + m7
+int n_exmp = e1 + e2 + e3 + e4 + e5 + e6 + e7
+int n_eval = 7 - n_miss
+
+// Bitmasks for screener columns
+int miss_mask = m1 * 1 + m2 * 2 + m3 * 4 + m4 * 8 + m5 * 16 + m6 * 32 + m7 * 64
+int fail_mask = f1 * 1 + f2 * 2 + f3 * 4 + f4 * 8 + f5 * 16 + f6 * 32 + f7 * 64
+int exA_used  = s1 == 2 ? 1 : 0
+int exB_used  = s6 == 2 and exB ? 1 : 0
+int exC_used  = (s4 == 2 or (s6 == 2 and not exB)) ? 1 : 0
+int ex7_used  = s7 == 2 ? 1 : 0
+int exmp_mask = exA_used * 1 + exB_used * 2 + exC_used * 4 + ex7_used * 8
+
+bool tf_ok = timeframe.ismonthly
+
+int status = not tf_ok ? 5 :
+     n_eval < min_eval ? 4 :
+     n_fail > 0 ? 0 :
+     (n_miss > 0 and miss_mode == "Fail") ? 0 :
+     n_miss > 0 ? 3 :
+     n_exmp > 0 ? 2 : 1
+int qs_pass = status >= 1 and status <= 3 ? 1 : 0
+
+// ============================================
+//  4. SCREENER COLUMNS (plots)
+// ============================================
+int combo_pass = qs_pass == 1 and oe_ok ? 1 : 0
+
+plot(combo_pass, "OE+QS Pass", color=combo_pass == 1 ? color.green : color.red, style=plot.style_columns)
+plot(oe_yld,  "True OE Yield %")
+plot(qs_pass, "QS Pass")
+plot(status,  "QS Status")
+plot(n_fail,  "Rules Failed")
+plot(n_miss,  "Rules Missing Data")
+plot(fail_mask, "Fail Mask")
+plot(miss_mask, "Missing Mask")
+plot(exmp_mask, "Exemption Mask")
+
+plot(roe_avg,      "R1 ROE 10Y Avg %")
+plot(fcf5,         "R2 FCF 5Y Cumulative")
+plot(icov0,        "R3 Interest Cover x")
+plot(gm_avg,       "R4 Gross Margin 5Y Avg %")
+plot(ocf_ni,       "R5 OCF to NI 5Y")
+plot(nm_avg,       "R6 Net Margin 10Y Avg %")
+plot(dil_pct,      "R7 Share Growth 5Y %")
+plot(yrs_c,        "FY Years of Data")
+plot(neg_eq,       "Neg Equity Years")
+
+
+// ============================================
+//  5. CHART TABLE (for manual checks on one symbol)
+// ============================================
+f_state(int s) =>
+    s == 1 ? "PASS" : s == 0 ? "FAIL" : s == 2 ? "EXEMPT" : s == 3 ? "N/A (fin.)" : "NO DATA"
+
+f_col(int s) =>
+    s == 1 ? color.green : s == 0 ? color.red : s == 2 ? color.orange : color.gray
+
+f_num(float v, string f) =>
+    na(v) ? "--" : str.tostring(v, f)
+
+f_big(float v) =>
+    na(v) ? "--" : math.abs(v) >= 1e9 ? str.tostring(v / 1e9, "#.##") + " B" : math.abs(v) >= 1e6 ? str.tostring(v / 1e6, "#.##") + " M" : str.tostring(v, "#,###")
+
+var table T = table.new(position.top_right, 3, 11, frame_color=color.new(color.gray, 40), frame_width=1, border_width=1)
+
+if barstate.islast and show_tbl
+    string st_txt = status == 0 ? "FAIL" : status == 1 ? "PASS" : status == 2 ? "PASS (exemption)" : status == 3 ? "PASS (missing data)" : status == 5 ? "USE 1M INTERVAL" : "NO DATA"
+    table.cell(T, 0, 0, syminfo.ticker + " OE + Quality Screen", text_color=color.white, bgcolor=color.new(color.black, 40), text_size=size.small)
+    table.cell(T, 1, 0, st_txt, text_color=qs_pass == 1 ? color.green : color.red, bgcolor=color.new(color.black, 40), text_size=size.small)
+    table.cell(T, 2, 0, str.tostring(yrs_c) + " FY", text_color=color.silver, bgcolor=color.new(color.black, 40), text_size=size.small)
+
+    table.cell(T, 0, 1, "① ROE 10Y avg ≥ " + str.tostring(roe_min) + "%", text_color=color.silver, text_size=size.small)
+    table.cell(T, 1, 1, f_num(roe_avg, "#.#") + "%", text_color=chart.fg_color, text_size=size.small)
+    table.cell(T, 2, 1, f_state(s1) + (s1 == 2 ? " A" : ""), text_color=f_col(s1), text_size=size.small)
+
+    table.cell(T, 0, 2, "② FCF 5Y cumulative ≥ 0", text_color=color.silver, text_size=size.small)
+    table.cell(T, 1, 2, f_big(fcf5), text_color=chart.fg_color, text_size=size.small)
+    table.cell(T, 2, 2, f_state(s2), text_color=f_col(s2), text_size=size.small)
+
+    table.cell(T, 0, 3, "③ Interest cover ≥ " + str.tostring(icov_min) + "x", text_color=color.silver, text_size=size.small)
+    table.cell(T, 1, 3, f_num(icov0, "#.#") + "x", text_color=chart.fg_color, text_size=size.small)
+    table.cell(T, 2, 3, f_state(s3), text_color=f_col(s3), text_size=size.small)
+
+    table.cell(T, 0, 4, "④ Gross margin 5Y ≥ " + str.tostring(gm_min) + "%", text_color=color.silver, text_size=size.small)
+    table.cell(T, 1, 4, f_num(gm_avg, "#.#") + "%", text_color=chart.fg_color, text_size=size.small)
+    table.cell(T, 2, 4, f_state(s4) + (s4 == 2 ? " C" : ""), text_color=f_col(s4), text_size=size.small)
+
+    table.cell(T, 0, 5, "⑤ OCF/NI 5Y ≥ " + str.tostring(ocfni_min), text_color=color.silver, text_size=size.small)
+    table.cell(T, 1, 5, f_num(ocf_ni, "#.##"), text_color=chart.fg_color, text_size=size.small)
+    table.cell(T, 2, 5, f_state(s5), text_color=f_col(s5), text_size=size.small)
+
+    table.cell(T, 0, 6, "⑥ Net margin 10Y ≥ " + str.tostring(nm_min) + "%", text_color=color.silver, text_size=size.small)
+    table.cell(T, 1, 6, f_num(nm_avg, "#.#") + "%", text_color=chart.fg_color, text_size=size.small)
+    table.cell(T, 2, 6, f_state(s6) + (s6 == 2 ? (exB ? " B" : " C") : ""), text_color=f_col(s6), text_size=size.small)
+
+    table.cell(T, 0, 7, "⑦ Shares " + str.tostring(k_used) + "Y growth ≤ " + str.tostring(dil_max) + "%", text_color=color.silver, text_size=size.small)
+    table.cell(T, 1, 7, f_num(dil_pct, "#.#") + "%", text_color=chart.fg_color, text_size=size.small)
+    table.cell(T, 2, 7, f_state(s7) + (s7 == 2 ? " M&A" : ""), text_color=f_col(s7), text_size=size.small)
+
+    table.cell(T, 0, 8, "Exemption C needs model check", text_color=color.silver, text_size=size.small)
+    table.cell(T, 1, 8, exC_used == 1 ? "YES" : "no", text_color=exC_used == 1 ? color.orange : color.gray, text_size=size.small)
+    table.cell(T, 2, 8, "", text_size=size.small)
+
+    table.cell(T, 0, 9, "Neg. equity yrs (ROE skipped)", text_color=color.silver, text_size=size.small)
+    table.cell(T, 1, 9, str.tostring(neg_eq), text_color=neg_eq > 0 ? color.orange : color.gray, text_size=size.small)
+    table.cell(T, 2, 9, "", text_size=size.small)
+
+    table.cell(T, 0, 10, "True OE Yield ≥ " + str.tostring(oe_min) + "%" + (use_ttm ? " (TTM)" : " (FY)"), text_color=color.silver, text_size=size.small)
+    table.cell(T, 1, 10, f_num(oe_yld, "#.##") + "%", text_color=chart.fg_color, text_size=size.small)
+    table.cell(T, 2, 10, combo_pass == 1 ? "OE+QS PASS" : oe_ok ? "OE ok" : "OE FAIL", text_color=combo_pass == 1 ? color.green : oe_ok ? color.orange : color.red, text_size=size.small)
