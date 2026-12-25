@@ -1,7 +1,7 @@
 {
-  "count": 2588,
-  "published": 2377,
-  "drafts": 211,
+  "count": 2597,
+  "published": 2385,
+  "drafts": 212,
   "reports": [
     {
       "title": "T-Mobile US Quality Screen: Pass on All 7 Metrics, but the Sprint Years (2020–2022) Would Have Failed on Their Own",
@@ -37,6 +37,17 @@
       "ticker": ""
     },
     {
+      "title": "读 Anthropic｜AI 批量造出强化学习环境，谁来挑那 2%？",
+      "path": "reports/AI产业研究/Anthropic-AI如何改变AI研究-20261224.md",
+      "bucket": "专题",
+      "group": "AI产业研究",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-24",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
       "title": "The Hershey Company (NYSE: HSY) — Incentive, Mental-Models and Lollapalooza Audit",
       "path": "reports/Hershey/Hershey-incentives-20261223.md",
       "bucket": "公司",
@@ -44,6 +55,94 @@
       "series": "",
       "type": "研究",
       "date": "2026-12-23",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "五粮液值不值 75 元？从每吨酒赚多少钱，算到每年能不能分 200 亿",
+      "path": "reports/五粮液/五粮液-research-20261222.md",
+      "bucket": "公司",
+      "group": "五粮液",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-22",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "当智能越来越廉价，普通打工人的未来在哪里？",
+      "path": "reports/AI产业研究/公众号-当智能越来越廉价普通打工人的未来在哪里-20261222.md",
+      "bucket": "专题",
+      "group": "AI产业研究",
+      "series": "",
+      "type": "公众号",
+      "date": "2026-12-22",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "“大睡理论”对吗？读《Sleep Is All You Need》，算清等下一代模型的代价",
+      "path": "reports/AI产业研究/大睡理论与Sleep-Is-All-You-Need-20261221.md",
+      "bucket": "专题",
+      "group": "AI产业研究",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-21",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "METR 评估 Anthropic 研发加速｜中文原版与图表索引",
+      "path": "reports/AI产业研究/METR-Anthropic研发加速评估-20261221/sources/METR中文原版索引-20261221.md",
+      "bucket": "专题",
+      "group": "AI产业研究",
+      "series": "METR-Anthropic研发加速评估-20261221",
+      "type": "底稿",
+      "date": "2026-12-21",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "读 METR｜Anthropic 一年取得近两年进展，多少能归功于 AI？",
+      "path": "reports/AI产业研究/METR-Anthropic研发加速评估-20261221/METR评估Anthropic研发加速-解读与总结-20261221.md",
+      "bucket": "专题",
+      "group": "AI产业研究",
+      "series": "METR-Anthropic研发加速评估-20261221",
+      "type": "研究",
+      "date": "2026-12-21",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "从《AI 2027》到《AI 2040》｜AI Futures Project 历次预测、修订与研究目录",
+      "path": "reports/AI产业研究/AI-Futures-Project-报告与预测更新-20261221.md",
+      "bucket": "专题",
+      "group": "AI产业研究",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-21",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "《AI 2027》与《AI 2040》证据复盘｜AI 何时能独立研发，人类还能决定研发速度吗？",
+      "path": "reports/AI产业研究/AI-2027-预测时间线与证据复盘-20261221.md",
+      "bucket": "专题",
+      "group": "AI产业研究",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-21",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "重读《AI 2027》｜当 AI 开始替人选实验，谁还知道它改了什么？",
+      "path": "reports/AI产业研究/AI-2027-中文摘译与解读-20261221.md",
+      "bucket": "专题",
+      "group": "AI产业研究",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-21",
       "date_source": "文件名",
       "ticker": ""
     },

@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2377 份报告** · **123 家公司** · **29 个专题** · 最近更新 2026-12-25
+**2385 份报告** · **123 家公司** · **29 个专题** · 最近更新 2026-12-25
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -17,7 +17,12 @@
 | 2026-12-25 | [T-Mobile US Quality Screen: Pass on All 7 Metrics, but the Sprint Years (2020–2022) Would Have Failed on Their Own](T-Mobile/T-Mobile-quality-screen-20261225.md) | T-Mobile | 筛选 |
 | 2026-12-25 | [Build-A-Bear Workshop (NYSE: BBW) — Capital Allocation Scorecard & Owner Earnings Audit](Build-A-Bear/Build-A-Bear-capital-allocation-20261225.md) | Build-A-Bear | 研究 |
 | 2026-12-25 | [T-Mobile US (NASDAQ: TMUS) — Four-Master Investment Research Report](T-Mobile/T-Mobile-research-20261225.md) | T-Mobile | 研究 |
+| 2026-12-24 | [读 Anthropic｜AI 批量造出强化学习环境，谁来挑那 2%？](AI产业研究/Anthropic-AI如何改变AI研究-20261224.md) | AI产业研究 | 研究 |
 | 2026-12-23 | [The Hershey Company (NYSE: HSY) — Incentive, Mental-Models and Lollapalooza Audit](Hershey/Hershey-incentives-20261223.md) | Hershey | 研究 |
+| 2026-12-22 | [五粮液值不值 75 元？从每吨酒赚多少钱，算到每年能不能分 200 亿](五粮液/五粮液-research-20261222.md) | 五粮液 | 研究 |
+| 2026-12-22 | [当智能越来越廉价，普通打工人的未来在哪里？](AI产业研究/公众号-当智能越来越廉价普通打工人的未来在哪里-20261222.md) | AI产业研究 | 公众号 |
+| 2026-12-21 | [“大睡理论”对吗？读《Sleep Is All You Need》，算清等下一代模型的代价](AI产业研究/大睡理论与Sleep-Is-All-You-Need-20261221.md) | AI产业研究 | 研究 |
+| 2026-12-21 | [读 METR｜Anthropic 一年取得近两年进展，多少能归功于 AI？](AI产业研究/METR-Anthropic研发加速评估-20261221/METR评估Anthropic研发加速-解读与总结-20261221.md) | AI产业研究 | 研究 |
 | 2026-12-21 | [Hershey (NYSE: HSY) Q3 2026 Earnings Review: The Profit Beat Came From Cocoa and a Tariff Refund, While Volume Fell 10%](Hershey/Hershey-earnings-2026Q3-精读-20261221.md) | Hershey | 财报 |
 | 2026-12-21 | [Hershey (NYSE: HSY) Buffett Pre-Buy Checklist: A Good Business, but No Margin of Safety](Hershey/Hershey-checklist-20261221.md) | Hershey | 研究 |
 | 2026-12-20 | [Build-A-Bear Workshop (NYSE: BBW) — Four-Master Investment Research Report](Build-A-Bear/Build-A-Bear-research-20261220.md) | Build-A-Bear | 研究 |
@@ -49,11 +54,6 @@
 | 2026-12-12 | [阿里巴巴的云业务越卖越多，每股能留下多少钱？](阿里巴巴/阿里巴巴-investment-team-20261212.md) | 阿里巴巴 | 研究 |
 | 2026-12-12 | [蚂蚁数科披露了客户留存，离股权估值还差什么？](蚂蚁数科/蚂蚁数科-investment-team-20261212.md) | 蚂蚁数科 | 研究 |
 | 2026-12-12 | [茅台分红已定，现金流翻倍为何仍要看卖酒回款？](茅台/贵州茅台-investment-team-20261212.md) | 茅台 | 研究 |
-| 2026-12-12 | [英伟达补交季报之后，谁在为下一批 GPU 付款？](英伟达/英伟达-investment-team-20261212.md) | 英伟达 | 研究 |
-| 2026-12-12 | [腾讯还值多少？让微信的利润先付完算力账单](腾讯/腾讯-investment-team-20261212.md) | 腾讯 | 研究 |
-| 2026-12-12 | [美团扭亏之后，哪一部分利润能留下？](美团/美团-investment-team-20261212.md) | 美团 | 研究 |
-| 2026-12-12 | [泡泡玛特去库存后，还需要多高的净利率？](泡泡玛特/泡泡玛特-investment-team-20261212.md) | 泡泡玛特 | 研究 |
-| 2026-12-12 | [拼多多留存的现金，何时变成股东回报？](拼多多/拼多多-investment-team-20261212.md) | 拼多多 | 研究 |
 
 ---
 
@@ -774,8 +774,9 @@
 </details>
 
 <details>
-<summary><b>五粮液</b> · 20 份 · 最近 2026-08-24</summary>
+<summary><b>五粮液</b> · 21 份 · 最近 2026-12-22</summary>
 
+- `2026-12-22` [五粮液值不值 75 元？从每吨酒赚多少钱，算到每年能不能分 200 亿](五粮液/五粮液-research-20261222.md) — 研究
 - `2026-08-24` [五粮液（000858.SZ）三大报表解析：2025 年报与 2026 年一季报](五粮液/五粮液-三大报表解析-2025年报及2026Q1-20260824.md) — 财报
 
 *《看懂五粮液》*
@@ -2293,8 +2294,19 @@
 </details>
 
 <details>
-<summary><b>AI产业研究</b> · 32 份 · 最近 2026-12-04</summary>
+<summary><b>AI产业研究</b> · 39 份 · 最近 2026-12-24</summary>
 
+- `2026-12-24` [读 Anthropic｜AI 批量造出强化学习环境，谁来挑那 2%？](AI产业研究/Anthropic-AI如何改变AI研究-20261224.md) — 研究
+- `2026-12-22` [当智能越来越廉价，普通打工人的未来在哪里？](AI产业研究/公众号-当智能越来越廉价普通打工人的未来在哪里-20261222.md) — 公众号
+- `2026-12-21` [重读《AI 2027》｜当 AI 开始替人选实验，谁还知道它改了什么？](AI产业研究/AI-2027-中文摘译与解读-20261221.md) — 研究
+
+*METR-Anthropic研发加速评估*
+
+- `2026-12-21` [读 METR｜Anthropic 一年取得近两年进展，多少能归功于 AI？](AI产业研究/METR-Anthropic研发加速评估-20261221/METR评估Anthropic研发加速-解读与总结-20261221.md) — 研究
+
+- `2026-12-21` [从《AI 2027》到《AI 2040》｜AI Futures Project 历次预测、修订与研究目录](AI产业研究/AI-Futures-Project-报告与预测更新-20261221.md) — 研究
+- `2026-12-21` [《AI 2027》与《AI 2040》证据复盘｜AI 何时能独立研发，人类还能决定研发速度吗？](AI产业研究/AI-2027-预测时间线与证据复盘-20261221.md) — 研究
+- `2026-12-21` [“大睡理论”对吗？读《Sleep Is All You Need》，算清等下一代模型的代价](AI产业研究/大睡理论与Sleep-Is-All-You-Need-20261221.md) — 研究
 - `2026-12-04` [M4 的 27 个开源第一，和它不是第一的六个基准](AI产业研究/公众号-MiniMax-M4技术报告解读-20261204.md) — 公众号
 - `2026-12-02` [Claude Code、Codex 与 Gemini 之间，怎样把工作上下文带走？](AI产业研究/跨AI产品的上下文迁移研究-20261202.md) — 研究
 - `2026-11-17` [中美 AI 创业并购与创业选址：高价收购买的是什么，技术创始人应该去哪里？](AI产业研究/中美AI创业并购与创业选址研究-20261117.md) — 研究

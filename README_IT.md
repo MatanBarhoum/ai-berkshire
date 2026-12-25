@@ -12,7 +12,9 @@ Italiano | [中文](README.md) | [English](README_EN.md) | [日本語](README_JA
 
 **AI Berkshire** è una raccolta di Skill di ricerca sugli investimenti compatibile sia con Claude Code sia con Codex. Sistematizza le metodologie di quattro maestri del value investing — Buffett, Munger, Duan Yongping e Li Lu — e produce ricerca di livello professionale attraverso Agent AI.
 
-Una persona + Claude Code / Codex = un intero team di ricerca sugli investimenti.
+**Una persona + un agente AI = un intero team di ricerca sugli investimenti.**
+
+*Progetto open source personale ideato e curato da [@xbtlin](https://github.com/xbtlin).*
 
 [Track record](#track-record-reale) · [Perché non basta chiedere all'AI?](#perché-non-basta-chiedere-direttamente-allai) · [Skill](#panoramica-delle-skill-22-skill) · [Avvio rapido](#avvio-rapido) · [Report](#report-di-ricerca-reali) · [Filosofia di progetto](#filosofia-di-progetto)
 
