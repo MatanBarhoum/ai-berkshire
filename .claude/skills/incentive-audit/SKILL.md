@@ -1,5 +1,5 @@
 ---
-argument-hint: "[公司名 / 股票代码 / 主题]"
+argument-hint: "[company / ticker] · Fable 5.2 · xhigh"
 name: incentive-audit
 description: "Munger Incentives, Mental Models & Lollapalooza Audit: forensic dissection of executive proxy/remuneration contracts, value-chain stakeholder incentives, multi-force Lollapalooza stacks (positive & reverse), and cognitive bias traps."
 ---

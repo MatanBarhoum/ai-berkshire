@@ -1,5 +1,5 @@
 ---
-argument-hint: "[公司名 / 股票代码 / 主题]"
+argument-hint: "[company / ticker] · Fable 5.2 · xhigh"
 name: capital-allocation
 description: "Buffett Capital Allocation Scorecard & Owner Earnings Audit: forensic 5-10Y cash-deployment waterfall, Buffett 1986 Owner Earnings (reconciled net of SBC), Buffett 1984 $1 Test with multiple-expansion decomposition, Incremental ROIC (ROIIC), Buyback Timing & Anti-Dilution Audit, and Napkin-Math Obviousness Test using exact Decimal math."
 ---

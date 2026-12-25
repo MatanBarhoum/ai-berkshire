@@ -37,7 +37,7 @@ AI Berkshire（`xbtlin/ai-berkshire`）汇集了基于巴菲特、芒格、段�
 
 ## 报告语言与风格
 
-- 所有报告使用**中文**
+- **All reports are written in full English**: body text, headings, table headers, labels, notes and master quotes. Translate any Chinese section headings or field names in skill templates into English in the output. This rule overrides any language rule inside a skill (for example "语言：中文" or "纯中文表达").
 - 风格：直接、犀利、不说废话
 - 估计值必须注明"估计"
 - 评分使用★符号（★1-5），不含半星
