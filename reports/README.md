@@ -4,7 +4,7 @@
 > 新增报告先 `git add`，再运行 `python3 tools/reports_index.py`，将报告与索引一并提交。
 > 只收录成品报告；证据、审计、复算、底稿等中间产物不在此列，完整清单见 `index.json`。
 
-**2361 份报告** · **120 家公司** · **29 个专题** · 最近更新 2026-12-25
+**2377 份报告** · **123 家公司** · **29 个专题** · 最近更新 2026-12-25
 
 [最近更新](#最近更新) · [按公司](#按公司) · [专题研究](#专题研究) · [大师研究](#大师研究) · [筛选池](#筛选池)
 
@@ -14,8 +14,19 @@
 
 | 日期 | 报告 | 归属 | 类型 |
 |------|------|------|------|
+| 2026-12-25 | [T-Mobile US Quality Screen: Pass on All 7 Metrics, but the Sprint Years (2020–2022) Would Have Failed on Their Own](T-Mobile/T-Mobile-quality-screen-20261225.md) | T-Mobile | 筛选 |
+| 2026-12-25 | [Build-A-Bear Workshop (NYSE: BBW) — Capital Allocation Scorecard & Owner Earnings Audit](Build-A-Bear/Build-A-Bear-capital-allocation-20261225.md) | Build-A-Bear | 研究 |
 | 2026-12-25 | [T-Mobile US (NASDAQ: TMUS) — Four-Master Investment Research Report](T-Mobile/T-Mobile-research-20261225.md) | T-Mobile | 研究 |
-| 2026-12-19 | [住宅建造（Homebuilding）行业漏斗筛选：全球 80 家到 3 家](住宅建造-funnel-20261219.md) | 综合与横评 | 筛选 |
+| 2026-12-23 | [The Hershey Company (NYSE: HSY) — Incentive, Mental-Models and Lollapalooza Audit](Hershey/Hershey-incentives-20261223.md) | Hershey | 研究 |
+| 2026-12-21 | [Hershey (NYSE: HSY) Q3 2026 Earnings Review: The Profit Beat Came From Cocoa and a Tariff Refund, While Volume Fell 10%](Hershey/Hershey-earnings-2026Q3-精读-20261221.md) | Hershey | 财报 |
+| 2026-12-21 | [Hershey (NYSE: HSY) Buffett Pre-Buy Checklist: A Good Business, but No Margin of Safety](Hershey/Hershey-checklist-20261221.md) | Hershey | 研究 |
+| 2026-12-20 | [Build-A-Bear Workshop (NYSE: BBW) — Four-Master Investment Research Report](Build-A-Bear/Build-A-Bear-research-20261220.md) | Build-A-Bear | 研究 |
+| 2026-12-20 | [Build-A-Bear Quality Screen: Exempt Pass, but 10-Year Net Margin Fails and Recent Results Weaken](Build-A-Bear/Build-A-Bear-quality-screen-en-20261220.md) | Build-A-Bear | 筛选 |
+| 2026-12-19 | [Lennar Quality Screen: Boundary Pass, Cash Conversion Needs Re-check](Lennar/Lennar-quality-screen-en-20261219.md) | Lennar | 筛选 |
+| 2026-12-19 | [Lennar 去劣筛选：边界通过，现金转化一条待复核](Lennar/Lennar-quality-screen-20261219.md) | Lennar | 筛选 |
+| 2026-12-19 | [AI 应用漏斗筛选：90 家到 3 家（2026-12）](AI应用-funnel-20261219.md) | 综合与横评 | 筛选 |
+| 2026-12-19 | [AI 全产业链漏斗筛选：98 家到 3 家（2026-12）](AI全产业链-funnel-20261219.md) | 综合与横评 | 筛选 |
+| 2026-12-19 | [AI Full Value Chain Funnel Screen: 98 Companies to 3 (Dec 2026, English)](AI全产业链-funnel-20261219-en.md) | 综合与横评 | 筛选 |
 | 2026-12-19 | [UnitedHealth Stopped the Bleeding—So Why Aren't the Value Masters Buying at $338?](UNH/UNH-earnings-2026Q3.md) | UNH | 财报 |
 | 2026-12-19 | [UnitedHealth Group (NYSE: UNH) — Q3 2026 Earnings Deep-Dive Research Draft](UNH/UNH-earnings-2026Q3-research-draft.md) | UNH | 财报 |
 | 2026-12-19 | [Reader Review Report: UnitedHealth Group (UNH) Q3 2026 Article](UNH/UNH-earnings-2026Q3-reader-review.md) | UNH | 财报 |
@@ -36,7 +47,6 @@
 | 2026-12-16 | [伯里再谈港股｜为什么同时持有京东和美团，却对快手格外谨慎？](恒生科技/迈克尔伯里港股第三篇-摘译与解读-20261216.md) | 恒生科技 | 研究 |
 | 2026-12-15 | [Adobe Inc. (NASDAQ: ADBE) — Comprehensive Investment Research Report](Adobe/Adobe-research-20261215.md) | Adobe | 研究 |
 | 2026-12-12 | [阿里巴巴的云业务越卖越多，每股能留下多少钱？](阿里巴巴/阿里巴巴-investment-team-20261212.md) | 阿里巴巴 | 研究 |
-| 2026-12-12 | [十家公司重估｜腾讯的折价，能否扛住算力开支？](重点公司十家横评-investment-team-20261212.md) | 综合与横评 | 横评对比 |
 | 2026-12-12 | [蚂蚁数科披露了客户留存，离股权估值还差什么？](蚂蚁数科/蚂蚁数科-investment-team-20261212.md) | 蚂蚁数科 | 研究 |
 | 2026-12-12 | [茅台分红已定，现金流翻倍为何仍要看卖酒回款？](茅台/贵州茅台-investment-team-20261212.md) | 茅台 | 研究 |
 | 2026-12-12 | [英伟达补交季报之后，谁在为下一批 GPU 付款？](英伟达/英伟达-investment-team-20261212.md) | 英伟达 | 研究 |
@@ -44,16 +54,6 @@
 | 2026-12-12 | [美团扭亏之后，哪一部分利润能留下？](美团/美团-investment-team-20261212.md) | 美团 | 研究 |
 | 2026-12-12 | [泡泡玛特去库存后，还需要多高的净利率？](泡泡玛特/泡泡玛特-investment-team-20261212.md) | 泡泡玛特 | 研究 |
 | 2026-12-12 | [拼多多留存的现金，何时变成股东回报？](拼多多/拼多多-investment-team-20261212.md) | 拼多多 | 研究 |
-| 2026-12-12 | [快手每名日活用户贡献的广告收入下降，低市盈率还可信吗？](快手/快手-investment-team-20261212.md) | 快手 | 研究 |
-| 2026-12-12 | [MiniMax 从 M4 到偿债日，多少收入才能支撑股价？](MINIMAX/MiniMax-investment-team-20261212.md) | MiniMax | 研究 |
-| 2026-12-12 | [AI 会设计好游戏之后，腾讯的游戏护城河会变宽还是变窄？](腾讯/腾讯游戏护城河深度研究-AI会设计游戏之后-20261212.md) | 腾讯 | 深度系列 |
-| 2026-12-04 | [腾讯十年后：注意力只多两成，算力开支决定自由现金流](腾讯/腾讯十年后-注意力算力与入口-20261204.md) | 腾讯 | 研究 |
-| 2026-12-04 | [MiniMax M4 之后：投资论文更新与内在价值重估](MINIMAX/MiniMax-M4投资论文更新与内在价值重估-20261204.md) | MiniMax | 研究 |
-| 2026-12-04 | [M4 的 27 个开源第一，和它不是第一的六个基准](AI产业研究/公众号-MiniMax-M4技术报告解读-20261204.md) | AI产业研究 | 公众号 |
-| 2026-12-04 | [看懂 MiniMax M4：2.74 万亿参数、跑在国产芯片上的开源旗舰](大模型技术/MiniMax-M4技术报告深度解读-20261204.md) | 大模型技术 | 研究 |
-| 2026-12-03 | [智谱（Z.AI，02513.HK）投资研究报告](智谱/智谱-research-20261203.md) | 智谱 | 研究 |
-| 2026-12-03 | [MiniMax（稀宇科技，00100.HK）费雪寻找普通股15条原则深度分析](MINIMAX/MiniMax-费雪15条原则深度分析-20261203.md) | MiniMax | 研究 |
-| 2026-12-03 | [泡泡玛特（09992.HK）费雪寻找普通股15条原则深度研究](泡泡玛特/泡泡玛特-费雪15条原则深度分析-20261203.md) | 泡泡玛特 | 研究 |
 
 ---
 
@@ -1458,6 +1458,18 @@
 </details>
 
 <details>
+<summary><b>Hershey</b> · 6 份 · 最近 2026-12-23</summary>
+
+- `2026-12-23` [The Hershey Company (NYSE: HSY) — Incentive, Mental-Models and Lollapalooza Audit](Hershey/Hershey-incentives-20261223.md) — 研究
+- `2026-12-21` [The Hershey Company (NYSE: HSY) — 10-Year Capital Allocation Scorecard and Owner Earnings Audit](Hershey/Hershey-capital-allocation-20261221.md) — 研究
+- `2026-12-21` [Hershey (NYSE: HSY) Q3 2026 Earnings Review: The Profit Beat Came From Cocoa and a Tariff Refund, While Volume Fell 10%](Hershey/Hershey-earnings-2026Q3-精读-20261221.md) — 财报
+- `2026-12-21` [Hershey (NYSE: HSY) Buffett Pre-Buy Checklist: A Good Business, but No Margin of Safety](Hershey/Hershey-checklist-20261221.md) — 研究
+- `2026-12-20` [The Hershey Company (NYSE: HSY) — Four-Master Investment Research Report](Hershey/Hershey-research-20261220.md) — 研究
+- `2026-12-20` [Hershey Quality Screen: Clean Pass on All 7 Metrics; the 2025 Cocoa Shock Was the Stress Test](Hershey/Hershey-quality-screen-20261220.md) — 筛选
+
+</details>
+
+<details>
 <summary><b>Marvell</b> · 6 份 · 最近 2026-07-13</summary>
 
 
@@ -1682,6 +1694,16 @@
 </details>
 
 <details>
+<summary><b>Build-A-Bear</b> · 4 份 · 最近 2026-12-25</summary>
+
+- `2026-12-25` [Build-A-Bear Workshop (NYSE: BBW) — Capital Allocation Scorecard & Owner Earnings Audit](Build-A-Bear/Build-A-Bear-capital-allocation-20261225.md) — 研究
+- `2026-12-20` [Build-A-Bear 去劣筛选：豁免通过，但10年净利率不达标、近况走弱](Build-A-Bear/Build-A-Bear-quality-screen-20261220.md) — 筛选
+- `2026-12-20` [Build-A-Bear Workshop (NYSE: BBW) — Four-Master Investment Research Report](Build-A-Bear/Build-A-Bear-research-20261220.md) — 研究
+- `2026-12-20` [Build-A-Bear Quality Screen: Exempt Pass, but 10-Year Net Margin Fails and Recent Results Weaken](Build-A-Bear/Build-A-Bear-quality-screen-en-20261220.md) — 筛选
+
+</details>
+
+<details>
 <summary><b>Copart</b> · 4 份 · 最近 2026-12-18</summary>
 
 - `2026-12-18` [Copart, Inc. (NASDAQ: CPRT) — Investment Research Report (Four-Master Framework, Refreshed)](Copart/Copart-research-20261218.md) — 研究
@@ -1756,6 +1778,14 @@
 </details>
 
 <details>
+<summary><b>Lennar</b> · 2 份 · 最近 2026-12-19</summary>
+
+- `2026-12-19` [Lennar 去劣筛选：边界通过，现金转化一条待复核](Lennar/Lennar-quality-screen-20261219.md) — 筛选
+- `2026-12-19` [Lennar Quality Screen: Boundary Pass, Cash Conversion Needs Re-check](Lennar/Lennar-quality-screen-en-20261219.md) — 筛选
+
+</details>
+
+<details>
 <summary><b>Prosus</b> · 2 份 · 最近 2026-08-17</summary>
 
 - `2026-08-17` [Prosus N.V.（AMS:PRX）—— 红队多头论证](Prosus/Prosus-多头论证-20260817.md) — 研究
@@ -1776,6 +1806,14 @@
 
 - `2026-06-23` [SpaceX (SPCX) 投资研究报告](SpaceX/SpaceX-research-20260623.md) — 研究
 - `2026-05-21` [一个季度烧掉88亿：逐字拆解SpaceX 280页招股书](SpaceX/SpaceX-IPO-招股书深度拆解-20260521.md) — 研究
+
+</details>
+
+<details>
+<summary><b>T-Mobile</b> · 2 份 · 最近 2026-12-25</summary>
+
+- `2026-12-25` [T-Mobile US Quality Screen: Pass on All 7 Metrics, but the Sprint Years (2020–2022) Would Have Failed on Their Own](T-Mobile/T-Mobile-quality-screen-20261225.md) — 筛选
+- `2026-12-25` [T-Mobile US (NASDAQ: TMUS) — Four-Master Investment Research Report](T-Mobile/T-Mobile-research-20261225.md) — 研究
 
 </details>
 
@@ -1894,13 +1932,6 @@
 <summary><b>RKLB</b> · 1 份 · 最近 2026-06-24</summary>
 
 - `2026-06-24` [Rocket Lab USA (RKLB) 投资研究报告](RKLB/RKLB-investment-research.md) — 研究
-
-</details>
-
-<details>
-<summary><b>T-Mobile</b> · 1 份 · 最近 2026-12-25</summary>
-
-- `2026-12-25` [T-Mobile US (NASDAQ: TMUS) — Four-Master Investment Research Report](T-Mobile/T-Mobile-research-20261225.md) — 研究
 
 </details>
 
@@ -2168,8 +2199,11 @@
 ## 专题研究
 
 <details>
-<summary><b>综合与横评</b> · 85 份 · 最近 2026-12-19</summary>
+<summary><b>综合与横评</b> · 88 份 · 最近 2026-12-19</summary>
 
+- `2026-12-19` [AI 应用漏斗筛选：90 家到 3 家（2026-12）](AI应用-funnel-20261219.md) — 筛选
+- `2026-12-19` [AI 全产业链漏斗筛选：98 家到 3 家（2026-12）](AI全产业链-funnel-20261219.md) — 筛选
+- `2026-12-19` [AI Full Value Chain Funnel Screen: 98 Companies to 3 (Dec 2026, English)](AI全产业链-funnel-20261219-en.md) — 筛选
 - `2026-12-19` [住宅建造（Homebuilding）行业漏斗筛选：全球 80 家到 3 家](住宅建造-funnel-20261219.md) — 筛选
 - `2026-12-12` [十家公司重估｜腾讯的折价，能否扛住算力开支？](重点公司十家横评-investment-team-20261212.md) — 横评对比
 - `2026-11-27` [国常会资本市场表态与居民财富中的股票占比：国际对比与中国未来](居民财富中的股票占比-国常会与中国展望-20261127.md) — 研究

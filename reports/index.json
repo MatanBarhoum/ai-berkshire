@@ -1,8 +1,30 @@
 {
-  "count": 2572,
-  "published": 2361,
+  "count": 2588,
+  "published": 2377,
   "drafts": 211,
   "reports": [
+    {
+      "title": "T-Mobile US Quality Screen: Pass on All 7 Metrics, but the Sprint Years (2020–2022) Would Have Failed on Their Own",
+      "path": "reports/T-Mobile/T-Mobile-quality-screen-20261225.md",
+      "bucket": "公司",
+      "group": "T-Mobile",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-25",
+      "date_source": "front-matter",
+      "ticker": ""
+    },
+    {
+      "title": "Build-A-Bear Workshop (NYSE: BBW) — Capital Allocation Scorecard & Owner Earnings Audit",
+      "path": "reports/Build-A-Bear/Build-A-Bear-capital-allocation-20261225.md",
+      "bucket": "公司",
+      "group": "Build-A-Bear",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-25",
+      "date_source": "文件名",
+      "ticker": ""
+    },
     {
       "title": "T-Mobile US (NASDAQ: TMUS) — Four-Master Investment Research Report",
       "path": "reports/T-Mobile/T-Mobile-research-20261225.md",
@@ -12,6 +34,160 @@
       "type": "研究",
       "date": "2026-12-25",
       "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "The Hershey Company (NYSE: HSY) — Incentive, Mental-Models and Lollapalooza Audit",
+      "path": "reports/Hershey/Hershey-incentives-20261223.md",
+      "bucket": "公司",
+      "group": "Hershey",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-23",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Hershey (NYSE: HSY) Q3 2026 Earnings Review: The Profit Beat Came From Cocoa and a Tariff Refund, While Volume Fell 10%",
+      "path": "reports/Hershey/Hershey-earnings-2026Q3-精读-20261221.md",
+      "bucket": "公司",
+      "group": "Hershey",
+      "series": "",
+      "type": "财报",
+      "date": "2026-12-21",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Hershey (NYSE: HSY) Buffett Pre-Buy Checklist: A Good Business, but No Margin of Safety",
+      "path": "reports/Hershey/Hershey-checklist-20261221.md",
+      "bucket": "公司",
+      "group": "Hershey",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-21",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "The Hershey Company (NYSE: HSY) — 10-Year Capital Allocation Scorecard and Owner Earnings Audit",
+      "path": "reports/Hershey/Hershey-capital-allocation-20261221.md",
+      "bucket": "公司",
+      "group": "Hershey",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-21",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "The Hershey Company (NYSE: HSY) — Four-Master Investment Research Report",
+      "path": "reports/Hershey/Hershey-research-20261220.md",
+      "bucket": "公司",
+      "group": "Hershey",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-20",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Hershey Quality Screen: Clean Pass on All 7 Metrics; the 2025 Cocoa Shock Was the Stress Test",
+      "path": "reports/Hershey/Hershey-quality-screen-20261220.md",
+      "bucket": "公司",
+      "group": "Hershey",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-20",
+      "date_source": "front-matter",
+      "ticker": ""
+    },
+    {
+      "title": "Build-A-Bear Workshop (NYSE: BBW) — Four-Master Investment Research Report",
+      "path": "reports/Build-A-Bear/Build-A-Bear-research-20261220.md",
+      "bucket": "公司",
+      "group": "Build-A-Bear",
+      "series": "",
+      "type": "研究",
+      "date": "2026-12-20",
+      "date_source": "文件名",
+      "ticker": ""
+    },
+    {
+      "title": "Build-A-Bear Quality Screen: Exempt Pass, but 10-Year Net Margin Fails and Recent Results Weaken",
+      "path": "reports/Build-A-Bear/Build-A-Bear-quality-screen-en-20261220.md",
+      "bucket": "公司",
+      "group": "Build-A-Bear",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-20",
+      "date_source": "front-matter",
+      "ticker": ""
+    },
+    {
+      "title": "Build-A-Bear 去劣筛选：豁免通过，但10年净利率不达标、近况走弱",
+      "path": "reports/Build-A-Bear/Build-A-Bear-quality-screen-20261220.md",
+      "bucket": "公司",
+      "group": "Build-A-Bear",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-20",
+      "date_source": "front-matter",
+      "ticker": ""
+    },
+    {
+      "title": "Lennar Quality Screen: Boundary Pass, Cash Conversion Needs Re-check",
+      "path": "reports/Lennar/Lennar-quality-screen-en-20261219.md",
+      "bucket": "公司",
+      "group": "Lennar",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-19",
+      "date_source": "front-matter",
+      "ticker": ""
+    },
+    {
+      "title": "Lennar 去劣筛选：边界通过，现金转化一条待复核",
+      "path": "reports/Lennar/Lennar-quality-screen-20261219.md",
+      "bucket": "公司",
+      "group": "Lennar",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-19",
+      "date_source": "front-matter",
+      "ticker": ""
+    },
+    {
+      "title": "AI 应用漏斗筛选：90 家到 3 家（2026-12）",
+      "path": "reports/AI应用-funnel-20261219.md",
+      "bucket": "专题",
+      "group": "综合与横评",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-19",
+      "date_source": "front-matter",
+      "ticker": ""
+    },
+    {
+      "title": "AI 全产业链漏斗筛选：98 家到 3 家（2026-12）",
+      "path": "reports/AI全产业链-funnel-20261219.md",
+      "bucket": "专题",
+      "group": "综合与横评",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-19",
+      "date_source": "front-matter",
+      "ticker": ""
+    },
+    {
+      "title": "AI Full Value Chain Funnel Screen: 98 Companies to 3 (Dec 2026, English)",
+      "path": "reports/AI全产业链-funnel-20261219-en.md",
+      "bucket": "专题",
+      "group": "综合与横评",
+      "series": "",
+      "type": "筛选",
+      "date": "2026-12-19",
+      "date_source": "front-matter",
       "ticker": ""
     },
     {
